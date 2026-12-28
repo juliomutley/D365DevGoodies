@@ -3,36 +3,75 @@
         Promotes a restored database to AxDb, keeping the current one as AxDb_old.
 
     .DESCRIPTION
-        DESTRUCTIVE: permanently drops the previous AxDb_old. Restarts SQL Server and the D365 services.
+        DESTRUCTIVE: permanently drops the previous AxDb_old. -Rollback drops nothing.
+        Asks before changing anything, then restarts SQL Server and the D365 services.
 
     .PARAMETER AxDBNewest
-        Database to promote. Default: 'AxDbNewest'.
+        Database to promote. Default: 'AxDB_Newest'.
+
+    .PARAMETER Rollback
+        Swaps AxDb and AxDb_old instead. Run it again to swap them back.
+
+    .EXAMPLE
+        PS C:\> .\Rename-AxDbNewest.ps1 -WhatIf
+
+        Shows what would be promoted and dropped, without changing anything.
 
     .EXAMPLE
         PS C:\> .\Rename-AxDbNewest.ps1
 
-        Promotes AxDbNewest to AxDb.
+        Promotes AxDB_Newest to AxDb.
 
     .EXAMPLE
-        PS C:\> .\Rename-AxDbNewest.ps1 -AxDBNewest 'AxDb_Restored_20260728'
+        PS C:\> .\Rename-AxDbNewest.ps1 -Rollback
 
-        Promotes another restored copy to AxDb.
+        Goes back to the previous AxDb.
 
     .NOTES
-        Run elevated. Requires dbatools.
+        Run it elevated in Windows PowerShell 5.1. Requires dbatools.
 
     .LINK
         https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Rename-AxDbNewest.md
 #>
+[CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High', DefaultParameterSetName = 'Promote')]
 param(
+    [Parameter(ParameterSetName = 'Promote')]
     [ArgumentCompleter({ param($c, $p, $w, $a, $f) & "$PSScriptRoot\Get-DbNameCompletion.ps1" -WordToComplete $w -BoundParameters $f })]
-    [string]$AxDBNewest = "AxDbNewest"
+    [string]$AxDBNewest = "AxDB_Newest",
+
+    [Parameter(Mandatory = $true, ParameterSetName = 'Rollback')]
+    [switch]$Rollback
 )
 
 $ErrorActionPreference = 'Stop'
 
 function Test-Db($Name) {
     [bool](Get-DbaDatabase -SqlInstance . -Database $Name)
+}
+
+function Test-DbOnline($Name) {
+    [bool](Get-DbaDatabase -SqlInstance . -Database $Name).IsAccessible
+}
+
+# A database can still be recovering after a restart or a rename, so give it time before giving up
+function Wait-DbOnline($Name, $TimeoutSeconds = 300) {
+    $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
+    while (-not (Test-DbOnline $Name)) {
+        if ((Get-Date) -gt $deadline) {
+            throw "$Name is not online after $TimeoutSeconds seconds. The D365 services are still stopped: check the databases in SSMS before starting them."
+        }
+        Start-Sleep -Seconds 3
+    }
+}
+
+# Renames a database and its files, and stops the script unless the result is there and online
+function Rename-Db($Name, $NewName) {
+    Write-Host "Renaming $Name to $NewName" -ForegroundColor Cyan
+    Rename-DbaDatabase -SqlInstance . -Database $Name -DatabaseName $NewName -FileName $NewName -LogicalName $NewName -Move
+    if ((Test-Db $Name) -or -not (Test-Db $NewName)) {
+        throw "Renaming $Name to $NewName did not complete. The D365 services are still stopped: check both databases in SSMS before starting them."
+    }
+    Wait-DbOnline $NewName
 }
 
 $identity = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
@@ -42,15 +81,45 @@ if (-not $identity.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrat
 
 Set-DbatoolsConfig -FullName 'sql.connection.trustcert' -Value $true -Register
 
-# Check the parameter before anything is stopped or dropped, so a typo cannot leave
-# the environment half torn down.
-if (-not (Test-Db $AxDBNewest)) {
-    Write-Warning "Database '$AxDBNewest' does not exist. Nothing was changed."
-    Write-Host "Available databases:"
-    (Get-DbaDatabase -SqlInstance . -ExcludeSystem).Name | Sort-Object | Write-Host
-    return
+# Every check comes before anything is stopped or dropped, so a refusal leaves the environment as it was.
+$swapName = 'AxDb_swap'
+if ($Rollback) {
+    if (-not (Test-Db 'AxDb_old')) { throw "There is no AxDb_old to go back to. Nothing was changed." }
+    if (Test-Db $swapName) { throw "'$swapName' exists, left by an interrupted rollback. Check it in SSMS first. Nothing was changed." }
+    $target = 'AxDb and AxDb_old'
+    $action = 'Swap the two databases and restart SQL Server and the D365 services'
 }
-Write-Host "Found '$AxDBNewest' - promoting it to AxDb." -ForegroundColor Cyan
+else {
+    # AxDb_old exists, so it would pass the check below, but it is dropped before the renames
+    $AxDBNewest = $AxDBNewest.Trim()
+    if ($AxDBNewest -in 'AxDb', 'AxDb_old', $swapName, 'master', 'model', 'msdb', 'tempdb') {
+        throw "'$AxDBNewest' cannot be promoted. To go back to the previous database, use -Rollback. Nothing was changed."
+    }
+    if (-not (Test-Db $AxDBNewest)) {
+        Write-Warning "Database '$AxDBNewest' does not exist. Nothing was changed."
+        Write-Host "Available databases:"
+        (Get-DbaDatabase -SqlInstance . -ExcludeSystem).Name | Sort-Object | Write-Host
+        return
+    }
+    if (-not (Test-DbOnline $AxDBNewest)) { throw "'$AxDBNewest' is not online. Nothing was changed." }
+    $target = "'$AxDBNewest'"
+    $dropText = if (Test-Db 'AxDb_old') { 'PERMANENTLY DROP the existing AxDb_old, ' } else { '' }
+    $action = "${dropText}keep AxDb as AxDb_old, promote to AxDb, and restart SQL Server and the D365 services"
+}
+
+if ((Test-Db 'AxDb') -and -not (Test-DbOnline 'AxDb')) {
+    throw "AxDb is not online, so it cannot be renamed. Bring it online or remove it in SSMS first. Nothing was changed."
+}
+
+if (-not $PSCmdlet.ShouldProcess($target, $action)) { return }
+
+# SQL Server leaves the files on disk when it drops an offline database, and an offline one cannot be
+# renamed either
+if ((Test-Db 'AxDb_old') -and -not (Test-DbOnline 'AxDb_old')) {
+    Write-Host "Bringing AxDb_old online" -ForegroundColor Cyan
+    Set-DbaDbState -SqlInstance . -Database AxDb_old -Online -Confirm:$false | Out-Null
+    if (-not (Test-DbOnline 'AxDb_old')) { throw "AxDb_old could not be brought online. No database was dropped or renamed." }
+}
 
 Write-Host "Stopping D365 F&O services" -ForegroundColor Cyan
 # Stops IIS Express, the AOSService app pool and the D365 services
@@ -72,24 +141,31 @@ while (-not (Test-DbaConnection -SqlInstance . -SkipPSRemoting -ErrorAction Sile
     Start-Sleep -Seconds 3
 }
 Write-Host "SQL Server is back up." -ForegroundColor Green
-
-Write-Host "Removing an old AxDB database if it exists" -ForegroundColor Cyan
-if (Test-Db 'AxDb_old') {
-    Get-DbaDatabase -SqlInstance . -Database AxDb_old | Remove-DbaDatabase -Confirm:$false
-    if (Test-Db 'AxDb_old') { throw "AxDb_old could not be dropped - it is still in use." }
+foreach ($name in 'AxDb', 'AxDb_old', $(if (-not $Rollback) { $AxDBNewest })) {
+    if ($name -and (Test-Db $name)) { Wait-DbOnline $name }
 }
 
-Write-Host "Renaming the current AxDB database to AxDB_old" -ForegroundColor Cyan
-if (Test-Db 'AxDb') {
-    Rename-DbaDatabase -SqlInstance . -Database AxDb -DatabaseName AxDb_old -FileName AxDb_old -LogicalName AxDb_old -Move
-    if (Test-Db 'AxDb') { throw "AxDb still exists after renaming it to AxDb_old - stopping before the next rename overwrites it." }
+if ($Rollback) {
+    if (Test-Db 'AxDb') { Rename-Db 'AxDb' $swapName }
+    Rename-Db 'AxDb_old' 'AxDb'
+    if (Test-Db $swapName) { Rename-Db $swapName 'AxDb_old' }
 }
 else {
-    Write-Warning "No AxDb found - nothing to keep as AxDb_old."
-}
+    if (Test-Db 'AxDb_old') {
+        Write-Host "Dropping the previous AxDb_old" -ForegroundColor Cyan
+        Remove-DbaDatabase -SqlInstance . -Database AxDb_old -Confirm:$false
+        if (Test-Db 'AxDb_old') { throw "AxDb_old could not be dropped - it is still in use." }
+    }
 
-Write-Host "Renaming the backup acceptance database to AxDB" -ForegroundColor Cyan
-Rename-DbaDatabase -SqlInstance . -Database $AxDBNewest -DatabaseName AxDb -FileName AxDB -LogicalName AxDB -Move
+    if (Test-Db 'AxDb') {
+        Rename-Db 'AxDb' 'AxDb_old'
+    }
+    else {
+        Write-Warning "No AxDb found - nothing to keep as AxDb_old."
+    }
+
+    Rename-Db $AxDBNewest 'AxDb'
+}
 
 $axDb = Get-DbaDatabase -SqlInstance . -Database AxDb
 if (-not $axDb -or -not $axDb.IsAccessible) {

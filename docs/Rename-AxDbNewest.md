@@ -4,43 +4,63 @@ Promotes a restored database to AxDb on a D365 F&O dev box.
 
 ## Description
 
-Makes a restored copy (by default 'AxDbNewest') the live 'AxDb', keeping the
-previous AxDb as 'AxDb_old' for a manual rollback.
+Makes a restored copy (by default `AxDB_Newest`) the live `AxDb`, keeping the current one as `AxDb_old`.
 
-Sequence:
-  1. Checks the shell is elevated and that the source database exists. A
-     misspelled name stops here, with the real database names listed, while the
-     environment is still untouched.
-  2. Stops the D365 services (Disable-D365Service.ps1), IIS, IIS Express and
-     the leftover Batch processes.
-  3. Stops and starts SQL Server. Bouncing the engine drops every pending
-     connection to AxDb, which is the usual reason a rename fails.
-  4. Drops the old AxDb_old, renames AxDb to AxDb_old, renames the source to
-     AxDb. Each rename is verified before the next step runs.
-  5. Starts the D365 services and IIS.
+1. Checks the names and the state of the databases, then says what it will do and asks for confirmation. Nothing is changed until you answer.
+2. Brings `AxDb_old` online if it is offline: SQL Server leaves the files on disk when it drops an offline database.
+3. Stops the D365 services ([Disable-D365Service.ps1](Disable-D365Service.md)), IIS, IIS Express and the leftover Batch processes.
+4. Restarts SQL Server, which drops every connection to `AxDb`, the usual reason a rename fails. Then waits for the databases to come back online.
+5. Drops `AxDb_old`, renames `AxDb` to `AxDb_old`, and renames the source to `AxDb`. Each rename is verified before the next step runs.
+6. Starts the D365 services and IIS.
 
-Destructive: it permanently drops the previous AxDb_old. Dev boxes only.
+**Destructive:** it permanently drops the previous `AxDb_old`. Dev boxes only.
+
+`AxDb`, `AxDb_old` and the system databases are refused as the source. If a step fails after the services are stopped, they stay stopped; check the databases in SSMS first, then run [Enable-D365Service.ps1](Enable-D365Service.md) and `iisreset /start`.
+
+### Going back
+
+`-Rollback` swaps `AxDb` and `AxDb_old` without dropping anything, so running it again undoes it. It uses the temporary name `AxDb_swap`; if a rollback is interrupted, that is where the database that was live can be found.
 
 ## Parameters
 
 ### -AxDBNewest
 
-`string`, optional, default `"AxDbNewest"`
+`string`, optional, default `"AxDB_Newest"`
 
-Database to promote to AxDb. Defaults to 'AxDbNewest'.
+Database to promote to AxDb. The default is the name that [Restore-AxDbBackup.ps1](Restore-AxDbBackup.md) and [Import-AxDbBacpac.ps1](Import-AxDbBacpac.md) use.
+
+### -Rollback
+
+`switch`
+
+Swaps `AxDb` and `AxDb_old`. Cannot be combined with `-AxDBNewest`.
 
 ## Examples
+
+```powershell
+.\Rename-AxDbNewest.ps1 -WhatIf
+```
+
+Shows what would be promoted and dropped, without changing anything.
 
 ```powershell
 .\Rename-AxDbNewest.ps1
 ```
 
+Promotes `AxDB_Newest` to `AxDb`.
+
 ```powershell
 .\Rename-AxDbNewest.ps1 -AxDBNewest 'AxDb_Restored_20260728'
 ```
 
+Promotes another restored copy.
+
+```powershell
+.\Rename-AxDbNewest.ps1 -Rollback
+```
+
+Goes back to the previous `AxDb`.
+
 ## Notes
 
-Requires dbatools and an elevated session (it stops and starts services).
-Rollback is manual: stop the services, drop AxDb, then rename AxDb_old back
-with 'Rename-DbaDatabase -Move'.
+Run it elevated in Windows PowerShell 5.1 (see [Running the scripts](README.md#running-the-scripts)). Requires dbatools. `-Confirm:$false` skips the question.
