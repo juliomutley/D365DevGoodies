@@ -3,12 +3,20 @@
         Updates installed apps, Visual Studio, its extensions and Windows.
 
     .DESCRIPTION
-        RESTARTS THE COMPUTER if an update needs it. Closes Visual Studio without saving.
+        RESTARTS THE COMPUTER if an update needs it, unless -NoReboot is given. Closes Visual Studio without saving.
+
+    .PARAMETER NoReboot
+        Installs the updates without restarting; restart later yourself. Default: off.
 
     .EXAMPLE
         PS C:\> .\updateApps.ps1
 
-        Updates everything.
+        Updates everything, and restarts if needed.
+
+    .EXAMPLE
+        PS C:\> .\updateApps.ps1 -NoReboot
+
+        Updates everything without restarting.
 
     .NOTES
         Run it elevated, from the repository folder. Requires Chocolatey and the .NET SDK.
@@ -16,6 +24,10 @@
     .LINK
         https://github.com/juliomutley/D365DevGoodies/blob/main/docs/updateApps.md
 #>
+
+param(
+    [switch] $NoReboot
+)
 
 choco upgrade all -y
 Set-DbatoolsConfig -FullName 'sql.connection.trustcert' -Value $true -Register
@@ -44,5 +56,7 @@ $Module2Service | ForEach-Object {
     }
 }
 Install-Module PSWindowsUpdate
-Install-WindowsUpdate -MicrosoftUpdate -AcceptAll -AutoReboot
+# One of the two is always passed: with neither, Install-WindowsUpdate stops to ask about the restart
+$rebootOption = if ($NoReboot) { @{ IgnoreReboot = $true } } else { @{ AutoReboot = $true } }
+Install-WindowsUpdate -MicrosoftUpdate -AcceptAll @rebootOption
 #endregion

@@ -129,7 +129,7 @@ Every script in the repo, grouped by purpose. **PS 5.1** = needs Windows PowerSh
 
 | Script | Purpose | Notes |
 | --- | --- | --- |
-| [`updateApps.ps1`](docs/updateApps.md) | `choco upgrade all`, updates Visual Studio (`dotnet-vs`), runs `InstallVsExtension.ps1`, then Windows Update | **Reboots** (`-AutoReboot`). Called by `dailyRunAll.ps1` |
+| [`updateApps.ps1`](docs/updateApps.md) | `choco upgrade all`, updates Visual Studio (`dotnet-vs`), runs `InstallVsExtension.ps1`, then Windows Update | **Reboots** if an update needs it, unless `-NoReboot`. Called by `dailyRunAll.ps1` |
 | [`InstallVsExtension.ps1`](docs/InstallVsExtension.md) | Downloads and installs VS extensions into the latest VS (or all VS 2022+ instances) | `-AllVersions` |
 | [`runWindowsUpdate.ps1`](docs/runWindowsUpdate.md) | Installs/updates `PSWindowsUpdate`, then runs Microsoft Update | No auto-reboot |
 | [`Clear-WindowsUpdateCache.ps1`](docs/Clear-WindowsUpdateCache.md) | Empties `SoftwareDistribution\Download` and reports GB freed | Admin |
