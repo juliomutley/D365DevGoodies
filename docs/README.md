@@ -28,7 +28,7 @@ Get-Help .\Sync-D365Database.ps1 -Online    # opens the page here
 | [Get-ModelConfig.ps1](Get-ModelConfig.md) | Reads the model lists from models.json. |
 | [Get-ModelNameCompletion.ps1](Get-ModelNameCompletion.md) | Tab-completion source for model-name parameters. Not meant to be run by hand. |
 | [Get-VMShutdownStatus.ps1](Get-VMShutdownStatus.md) | Lists the Azure VMs that have no auto-shutdown schedule. |
-| [Import-AxDbBacpac.ps1](Import-AxDbBacpac.md) | Imports a BACPAC file into AxDB_Newest on the local SQL Server. |
+| [Import-AxDbBacpac.ps1](Import-AxDbBacpac.md) | Imports a BACPAC file as AxDB_Newest, next to the live AxDb. |
 | [Initialize-D365DatabaseUpdate.ps1](Initialize-D365DatabaseUpdate.md) | Purges and reconfigures a D365 development database before an environment update. |
 | [Install-VSExtension.ps1](Install-VSExtension.md) | Installs the Visual Studio extensions and D365 developer tools. |
 | [Invoke-D365DailyRefresh.ps1](Invoke-D365DailyRefresh.md) | Unattended full refresh: get latest, compile all models, sync the database, refresh entities. |
