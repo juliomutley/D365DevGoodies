@@ -45,7 +45,6 @@ Get-Help .\syncDB.ps1 -Online    # opens the page here
 | [RestartServices.ps1](RestartServices.md) | Restarts SQL Server, IIS and the D365 services. |
 | [RestoreDatabase.ps1](RestoreDatabase.md) | Generates the T-SQL that restores a backup as AxDB_Newest. |
 | [RestoreSnapshot.ps1](RestoreSnapshot.md) | Restores AxDB from its database snapshot. |
-| [runWindowsUpdate.ps1](runWindowsUpdate.md) | Installs all available Windows and Microsoft updates. |
 | [set-Cypher.ps1](set-Cypher.md) | Adds the TLS cipher suites that Windows Update and PSGallery need. |
 | [Set-TempDbConfig.ps1](Set-TempDbConfig.md) | Sizes TempDB from the size of AxDb and the number of cores. |
 | [startServices.ps1](startServices.md) | Enables and starts the D365 services. Same as enableServices.ps1. |
