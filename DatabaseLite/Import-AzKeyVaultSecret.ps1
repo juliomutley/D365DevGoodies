@@ -6,7 +6,7 @@
         Reads one CSV per vault, named after the vault. Overwrites secrets that already exist.
 
     .PARAMETER directoryPath
-        Folder with the CSV files. Default: a DatabaseLite folder beside the script.
+        Folder with the CSV files.
 
     .EXAMPLE
         PS C:\> .\Import-AzKeyVaultSecret.ps1 -directoryPath "D:\Secrets"
@@ -24,41 +24,48 @@
 
 [CmdletBinding()]
 Param(
-    [Parameter(Mandatory = $false, ValueFromPipeline = $true)]
-    # The matching folder in the d365-resources repo, cloned alongside this one
-    [string] $directoryPath = "$PSScriptRoot\DatabaseLite"
+    [Parameter(Mandatory = $true, ValueFromPipeline = $true)]
+    [ValidateScript({ if (Test-Path -LiteralPath $_ -PathType Container) { $true } else { throw "Folder '$_' not found." } })]
+    [string] $directoryPath
 )
 
 Begin {
-    # Import the Az.Accounts module if not already loaded
-    if (-not (Get-Module -Name Az.Accounts -ListAvailable)) { Import-Module Az.Accounts }
+    $missingModules = @('Az.Accounts', 'Az.KeyVault' | Where-Object { -not (Get-Module -Name $_ -ListAvailable) })
+    if ($missingModules) {
+        throw "Missing PowerShell module(s): $($missingModules -join ', '). Install them with Install-Module."
+    }
+
+    $failedCount = 0
 
     # Connect to Azure account
-    try { Connect-AzAccount -ErrorAction Stop } catch { Write-Error "Failed to connect to Azure: $_"; exit }
+    try { Connect-AzAccount -ErrorAction Stop } catch { throw "Failed to connect to Azure: $_" }
 }
 
 Process {
     # Process each CSV file in the directory
-    Get-ChildItem -Path $directoryPath -Filter *.csv | ForEach-Object { 
+    Get-ChildItem -LiteralPath $directoryPath -Filter *.csv | ForEach-Object {
         $filePath = $_.FullName
         $AzureKeyVaultName = $_.BaseName
-        
-        # Read the CSV file content
-        $csvContent = Import-Csv $filePath -Delimiter ';'
-        
-        # Import secrets from CSV and set them in Azure Key Vault
-        try {
-            $csvContent | ForEach-Object {
-                Write-Host "Importing secret $($_.Name) from $filePath to $AzureKeyVaultName"
-                Set-AzKeyVaultSecret -VaultName $AzureKeyVaultName -Name $_.Name -SecretValue (ConvertTo-SecureString $_.Secret -AsPlainText -Force)
+
+        # Caught per secret, so one failure does not skip the rest of the file
+        foreach ($secret in Import-Csv -LiteralPath $filePath -Delimiter ';') {
+            try {
+                Write-Host "Importing secret $($secret.Name) from $filePath to $AzureKeyVaultName"
+                $secretValue = ConvertTo-SecureString $secret.Secret -AsPlainText -Force -ErrorAction Stop
+                Set-AzKeyVaultSecret -VaultName $AzureKeyVaultName -Name $secret.Name -SecretValue $secretValue -ErrorAction Stop
             }
-        }
-        catch {
-            Write-Error "Failed to import secrets from $filePath\: $_"
+            catch {
+                $failedCount++
+                Write-Error "Failed to import secret $($secret.Name) from ${filePath}: $_" -ErrorAction Continue
+            }
         }
     }
 }
 
 End {
+    if ($failedCount -gt 0) {
+        throw "$failedCount secret(s) could not be imported; see the errors above."
+    }
+
     Write-Host "Processing completed."
 }

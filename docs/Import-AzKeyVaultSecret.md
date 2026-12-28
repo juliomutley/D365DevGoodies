@@ -13,13 +13,15 @@ MySecretName;MySecretValue
 
 The CSV files hold secrets in plain text: keep them out of source control and delete them after the import. A secret that already exists gets a new version.
 
+A secret that fails is reported and the rest are still imported. The script then ends with an error, so a partial import is not mistaken for a complete one.
+
 ## Parameters
 
 ### -directoryPath
 
-`string`, optional, default `"$PSScriptRoot\DatabaseLite"`
+`string`, required
 
-Folder with the CSV files. Default: a DatabaseLite folder beside the script.
+Folder with the CSV files.
 
 ## Examples
 
