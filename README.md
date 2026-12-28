@@ -147,7 +147,7 @@ Every script in the repo, grouped by purpose. **PS 5.1** = needs Windows PowerSh
 | Script | Purpose | Notes |
 | --- | --- | --- |
 | [`Enable-D365RDLSandboxing.ps1`](docs/Enable-D365RDLSandboxing.md) | Adds an `RDLSandboxing` block to `RSReportServer.config` and restarts SSRS | Admin. Idempotent |
-| [`Remove-D365SSRSReport.ps1`](docs/Remove-D365SSRSReport.md) | Deletes `/Dynamics/<report>` from SSRS with `Remove-RsCatalogItem` | `-reportName` (required). A wildcard lists the matches and asks first. Needs the `ReportingServicesTools` module |
+| [`Remove-D365SSRSReport.ps1`](docs/Remove-D365SSRSReport.md) | Deletes `/Dynamics/<report>` from SSRS with `Remove-RsCatalogItem` | `-reportName` (required). A wildcard lists the matches and asks first. PS 5.1. Installs the `ReportingServicesTools` module if missing |
 | [`changeWebConfig.ps1`](docs/changeWebConfig.md) | Rewrites the DB server/name and SQL credentials in the AOS `web.config` (backs it up once as `web___DEV___.config`) | `-DBServerDBName` as `server\db`, `-UserName`, `-Password` (all required). **hardcoded** `K:\AosService\WebRoot`. Password is written in plain text |
 
 ### `DatabaseLite/`

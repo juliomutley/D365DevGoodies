@@ -10,7 +10,7 @@ A name containing `*` or `?` is matched against the reports in `/Dynamics`. The 
 
 The name is required, because an empty one would target the `/Dynamics/` folder itself.
 
-The module is not installed automatically; run `Install-Module ReportingServicesTools` first.
+The `ReportingServicesTools` module is installed from the PowerShell Gallery without prompting if it is missing: for all users in an elevated session, otherwise for the current user. If it cannot be installed or loaded, the script stops before deleting anything.
 
 ## Parameters
 
@@ -36,4 +36,4 @@ Lists every design of MyReport and, after confirmation, deletes them.
 
 ## Notes
 
-Requires the ReportingServicesTools module.
+Run it in Windows PowerShell 5.1 (see [Running the scripts](README.md#running-the-scripts)).
