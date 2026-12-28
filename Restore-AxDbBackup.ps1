@@ -7,7 +7,7 @@
         Takes no parameters: set the backup file and drives in the script first.
 
     .EXAMPLE
-        PS C:\> .\Restore-AxDbNewest.ps1
+        PS C:\> .\Restore-AxDbBackup.ps1
 
         Prints the restore script.
 
@@ -15,7 +15,7 @@
         Requires dbatools.
 
     .LINK
-        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Restore-AxDbNewest.md
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Restore-AxDbBackup.md
 #>
 
 # Define the path to the backup file

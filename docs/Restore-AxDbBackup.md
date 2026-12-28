@@ -1,4 +1,4 @@
-# Restore-AxDbNewest.ps1
+# Restore-AxDbBackup.ps1
 
 Generates the T-SQL that restores a backup as AxDB_Newest.
 
@@ -18,7 +18,7 @@ Once restored, [Rename-AxDbNewest.ps1](Rename-AxDbNewest.md) promotes a database
 ## Examples
 
 ```powershell
-.\Restore-AxDbNewest.ps1
+.\Restore-AxDbBackup.ps1
 ```
 
 Prints the restore script.

@@ -42,7 +42,7 @@ Get-Help .\Sync-D365Database.ps1 -Online    # opens the page here
 | [Rename-AxDbNewest.ps1](Rename-AxDbNewest.md) | Promotes a restored database to AxDb, keeping the current one as AxDb_old. |
 | [Reset-D365UserData.ps1](Reset-D365UserData.md) | Truncates saved form setups, last values, personalisations and the user log. |
 | [Restart-D365Service.ps1](Restart-D365Service.md) | Restarts SQL Server, IIS and the D365 services. |
-| [Restore-AxDbNewest.ps1](Restore-AxDbNewest.md) | Generates the T-SQL that restores a backup as AxDB_Newest. |
+| [Restore-AxDbBackup.ps1](Restore-AxDbBackup.md) | Generates the T-SQL that restores a backup as AxDB_Newest. |
 | [Restore-DbSnapshot.ps1](Restore-DbSnapshot.md) | Restores AxDB from its database snapshot. |
 | [Save-D365PlatformUpdate.ps1](Save-D365PlatformUpdate.md) | Downloads a platform update package and extracts it to D:\. |
 | [Set-D365WebConfig.ps1](Set-D365WebConfig.md) | Points the local AOS at another database by editing web.config. |
