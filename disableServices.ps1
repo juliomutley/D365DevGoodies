@@ -1,5 +1,22 @@
-# Run with Windows PowerShell 5.1 (powershell.exe), never PowerShell 7 (pwsh): d365fo.tools loads
-# .NET Framework assemblies and fails under pwsh with misleading path errors.
+<#
+    .SYNOPSIS
+        Stops the D365 services and web hosts, and disables the services.
+
+    .DESCRIPTION
+        The services stay disabled after a reboot. Run enableServices.ps1 to undo.
+
+    .EXAMPLE
+        PS C:\> .\disableServices.ps1
+
+        Stops and disables the services.
+
+    .NOTES
+        Run it elevated in Windows PowerShell 5.1.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/disableServices.md
+#>
+
 #Requires -PSEdition Desktop
 
 . "$PSScriptRoot\D365WebHost.ps1"

@@ -49,3 +49,11 @@ Instance to query when BoundParameters carries no SqlInstance. Defaults to '.'.
 `switch`, optional
 
 Also offer master, model, msdb and tempdb.
+
+## Examples
+
+```powershell
+.\Get-DbNameCompletion.ps1 -WordToComplete "Ax"
+```
+
+Returns the suggestions for "Ax", to test the completion.

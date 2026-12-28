@@ -1,27 +1,31 @@
 ﻿<#
-.SYNOPSIS
-    Purges and reconfigures a D365 development database before an environment update.
+    .SYNOPSIS
+        Purges and reconfigures a D365 development database before an environment update.
 
-.DESCRIPTION
-    DESTRUCTIVE: truncates and deletes data. Never point it at production.
+    .DESCRIPTION
+        DESTRUCTIVE: truncates and deletes data. Never point it at production.
 
-.PARAMETER DatabaseName
-    Default: 'axdb'.
+    .PARAMETER DatabaseName
+        Default: 'axdb'.
 
-.PARAMETER ShrinkData
-    Also shrinks the data files and rebuilds indexes. Slow. Default: off.
+    .PARAMETER ShrinkData
+        Also shrinks the data files and rebuilds indexes. Slow. Default: off.
 
-.EXAMPLE
-    .\Prepare-D365DevelopmentDatabaseUpdate.ps1
+    .EXAMPLE
+        PS C:\> .\Prepare-D365DevelopmentDatabaseUpdate.ps1
 
-.EXAMPLE
-    .\Prepare-D365DevelopmentDatabaseUpdate.ps1 -DatabaseName 'AxDB_Newest' -ShrinkData
+        Purges and reconfigures AxDb.
 
-.NOTES
-    Run elevated in Windows PowerShell 5.1. Needs sysadmin on the local SQL Server.
+    .EXAMPLE
+        PS C:\> .\Prepare-D365DevelopmentDatabaseUpdate.ps1 -DatabaseName 'AxDB_Newest' -ShrinkData
 
-.LINK
-    https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Prepare-D365DevelopmentDatabaseUpdate.md
+        Does the same for AxDB_Newest, and also shrinks it and rebuilds its indexes.
+
+    .NOTES
+        Run elevated in Windows PowerShell 5.1. Needs sysadmin on the local SQL Server.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Prepare-D365DevelopmentDatabaseUpdate.md
 #>
 
 #Requires -PSEdition Desktop

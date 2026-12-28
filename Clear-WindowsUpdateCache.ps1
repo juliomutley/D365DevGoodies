@@ -1,5 +1,19 @@
-# Clear-WindowsUpdateCache
-# Script to clear the Windows Update Cache to free up disk space
+<#
+    .SYNOPSIS
+        Empties the Windows Update download cache and reports the space freed.
+
+    .EXAMPLE
+        PS C:\> .\Clear-WindowsUpdateCache.ps1
+
+        Clears the cache.
+
+    .NOTES
+        Run it elevated.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Clear-WindowsUpdateCache.md
+#>
+
 
 function Get-FreeDiskSpace {
     $OS = Get-WmiObject -Class Win32_OperatingSystem

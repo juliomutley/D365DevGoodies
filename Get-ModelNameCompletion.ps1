@@ -1,21 +1,26 @@
 <#
-.SYNOPSIS
-    Tab-completion source for model-name parameters. Not meant to be run by hand.
+    .SYNOPSIS
+        Tab-completion source for model-name parameters. Not meant to be run by hand.
 
-.DESCRIPTION
-    Suggests the non-Microsoft package folders. Returns nothing instead of failing.
-    Wire it up above the parameter:
+    .DESCRIPTION
+        Suggests the non-Microsoft package folders. Returns nothing instead of failing.
+        Wire it up above the parameter:
 
-        [ArgumentCompleter({ param($c, $p, $w, $a, $f) & "$PSScriptRoot\Get-ModelNameCompletion.ps1" -WordToComplete $w })]
+            [ArgumentCompleter({ param($c, $p, $w, $a, $f) & "$PSScriptRoot\Get-ModelNameCompletion.ps1" -WordToComplete $w })]
 
-.PARAMETER WordToComplete
-    What has been typed so far; matched as a prefix.
+    .PARAMETER WordToComplete
+        What has been typed so far; matched as a prefix.
 
-.PARAMETER PackagesLocalDirectory
-    Directory to scan. If it does not exist, d365fo.tools is asked for the path (slow).
+    .PARAMETER PackagesLocalDirectory
+        Directory to scan. If it does not exist, d365fo.tools is asked for the path (slow).
 
-.LINK
-    https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Get-ModelNameCompletion.md
+    .EXAMPLE
+        PS C:\> .\Get-ModelNameCompletion.ps1 -WordToComplete "VFF"
+
+        Returns the suggestions for "VFF", to test the completion.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Get-ModelNameCompletion.md
 #>
 param(
     [string]$WordToComplete = '',

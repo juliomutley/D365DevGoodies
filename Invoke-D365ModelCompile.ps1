@@ -1,42 +1,46 @@
 <#
-.SYNOPSIS
-Cleans, generates labels for, compiles and best-practice-checks a single D365 F&O model.
+    .SYNOPSIS
+        Cleans, generates labels for, compiles and best-practice-checks a single D365 F&O model.
 
-.DESCRIPTION
-Throws on a label or X++ compilation error, so wrap calls in try/catch when looping over models.
-Does not touch TFVC, sync the database or stop/start the D365 services.
+    .DESCRIPTION
+        Throws on a label or X++ compilation error, so wrap calls in try/catch when looping over models.
+        Does not touch TFVC, sync the database or stop/start the D365 services.
 
-.PARAMETER Model
-Package folder name. Tab-completes the non-Microsoft packages; any other name can be typed.
+    .PARAMETER Model
+        Package folder name. Tab-completes the non-Microsoft packages; any other name can be typed.
 
-.PARAMETER ResetUserData
-Truncates the user-data tables first (see Reset-D365UserData.ps1). Unrecoverable. Default: off.
+    .PARAMETER ResetUserData
+        Truncates the user-data tables first (see Reset-D365UserData.ps1). Unrecoverable. Default: off.
 
-.PARAMETER DisableDefender
-Pauses Defender real-time monitoring during the build, if it was on. Default: on.
+    .PARAMETER DisableDefender
+        Pauses Defender real-time monitoring during the build, if it was on. Default: on.
 
-.PARAMETER ShowElapsedTime
-Prints elapsed times. Default: on.
+    .PARAMETER ShowElapsedTime
+        Prints elapsed times. Default: on.
 
-.PARAMETER SkipBestPractice
-Skips the best-practice check. Default: off.
+    .PARAMETER SkipBestPractice
+        Skips the best-practice check. Default: off.
 
-.PARAMETER RestartWebHost
-Stops IIS Express and the AOS app pool so they don't lock files, then restarts the app pool.
-Default: on.
+    .PARAMETER RestartWebHost
+        Stops IIS Express and the AOS app pool so they don't lock files, then restarts the app pool.
+        Default: on.
 
-.EXAMPLE
-.\Invoke-D365ModelCompile.ps1 -Model "VFF"
+    .EXAMPLE
+        PS C:\> .\Invoke-D365ModelCompile.ps1 -Model "VFF"
 
-.EXAMPLE
-.\Invoke-D365ModelCompile.ps1 -Model "VFF" -SkipBestPractice -RestartWebHost:$false
+        Cleans, compiles and best-practice-checks the "VFF" model.
 
-.NOTES
-Run elevated in Windows PowerShell 5.1 (not pwsh). Requires d365fo.tools, and dbatools for
--ResetUserData.
+    .EXAMPLE
+        PS C:\> .\Invoke-D365ModelCompile.ps1 -Model "VFF" -SkipBestPractice -RestartWebHost:$false
 
-.LINK
-https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Invoke-D365ModelCompile.md
+        Compiles only, and leaves IIS Express and the AOS app pool alone.
+
+    .NOTES
+        Run elevated in Windows PowerShell 5.1 (not pwsh). Requires d365fo.tools, and dbatools for
+        -ResetUserData.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Invoke-D365ModelCompile.md
 #>
 
 #Requires -PSEdition Desktop

@@ -1,5 +1,22 @@
-# Run with Windows PowerShell 5.1 (powershell.exe), never PowerShell 7 (pwsh): d365fo.tools loads
-# .NET Framework assemblies and fails under pwsh with misleading path errors.
+<#
+    .SYNOPSIS
+        Downloads a platform update package and extracts it to D:\.
+
+    .DESCRIPTION
+        Takes no parameters: set $SASLink and $DestinationFileName in the script first.
+
+    .EXAMPLE
+        PS C:\> .\downloadPU.ps1
+
+        Downloads and extracts the package.
+
+    .NOTES
+        Run it in Windows PowerShell 5.1. Requires d365fo.tools.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/downloadPU.md
+#>
+
 #Requires -PSEdition Desktop
 
 $SASLink = 'sashyperlink'

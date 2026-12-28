@@ -1,5 +1,22 @@
-# Run with Windows PowerShell 5.1 (powershell.exe), never PowerShell 7 (pwsh): d365fo.tools loads
-# .NET Framework assemblies and fails under pwsh with misleading path errors.
+<#
+    .SYNOPSIS
+        Enables and starts the D365 services, SSRS and the AOS app pool.
+
+    .DESCRIPTION
+        Undoes disableServices.ps1. IIS Express is left for Visual Studio to start.
+
+    .EXAMPLE
+        PS C:\> .\enableServices.ps1
+
+        Enables and starts the services.
+
+    .NOTES
+        Run it elevated in Windows PowerShell 5.1. Requires d365fo.tools.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/enableServices.md
+#>
+
 #Requires -PSEdition Desktop
 
 Get-Service DynamicsAxBatch `

@@ -1,27 +1,31 @@
 <#
-.SYNOPSIS
-    Refreshes the dev environment: TF undo and get latest, compile all models, sync the database.
+    .SYNOPSIS
+        Refreshes the dev environment: TF undo and get latest, compile all models, sync the database.
 
-.DESCRIPTION
-    Models come from models.json. A full run takes hours.
+    .DESCRIPTION
+        Models come from models.json. A full run takes hours.
 
-.PARAMETER NoSync
-    Compiles only: no source control, no database sync. Default: off.
+    .PARAMETER NoSync
+        Compiles only: no source control, no database sync. Default: off.
 
-.PARAMETER ResetUserData
-    Truncates the user-data tables first (see Reset-D365UserData.ps1). Unrecoverable. Default: off.
+    .PARAMETER ResetUserData
+        Truncates the user-data tables first (see Reset-D365UserData.ps1). Unrecoverable. Default: off.
 
-.EXAMPLE
-    .\UpdateDevAll.ps1
+    .EXAMPLE
+        PS C:\> .\UpdateDevAll.ps1
 
-.EXAMPLE
-    .\UpdateDevAll.ps1 -NoSync
+        Runs the full refresh.
 
-.NOTES
-    Run elevated in Windows PowerShell 5.1.
+    .EXAMPLE
+        PS C:\> .\UpdateDevAll.ps1 -NoSync
 
-.LINK
-    https://github.com/juliomutley/D365DevGoodies/blob/main/docs/UpdateDevAll.md
+        Compiles the configured models only.
+
+    .NOTES
+        Run elevated in Windows PowerShell 5.1.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/UpdateDevAll.md
 #>
 
 #Requires -PSEdition Desktop

@@ -1,5 +1,22 @@
-# Run with Windows PowerShell 5.1 (powershell.exe), never PowerShell 7 (pwsh): d365fo.tools loads
-# .NET Framework assemblies and fails under pwsh with misleading path errors.
+<#
+    .SYNOPSIS
+        Adds the TLS cipher suites that Windows Update and PSGallery need.
+
+    .DESCRIPTION
+        RESTARTS THE COMPUTER without asking if anything had to be added.
+
+    .EXAMPLE
+        PS C:\> .\set-Cypher.ps1
+
+        Adds the missing cipher suites.
+
+    .NOTES
+        Run it elevated in Windows PowerShell 5.1.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/set-Cypher.md
+#>
+
 #Requires -PSEdition Desktop
 
 # Original Script by @batetech shared with permission.

@@ -1,3 +1,22 @@
+<#
+    .SYNOPSIS
+        Updates installed apps, Visual Studio, its extensions and Windows.
+
+    .DESCRIPTION
+        RESTARTS THE COMPUTER if an update needs it. Closes Visual Studio without saving.
+
+    .EXAMPLE
+        PS C:\> .\updateApps.ps1
+
+        Updates everything.
+
+    .NOTES
+        Run it elevated, from the repository folder. Requires Chocolatey and the .NET SDK.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/updateApps.md
+#>
+
 choco upgrade all -y
 Set-DbatoolsConfig -FullName 'sql.connection.trustcert' -Value $true -Register
 #region Update visual studio

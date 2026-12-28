@@ -1,9 +1,29 @@
+<#
+    .SYNOPSIS
+        Installs the Visual Studio extensions and D365 developer tools.
+
+    .DESCRIPTION
+        Closes Visual Studio without saving. Targets the latest Visual Studio 2022 or later.
+
+    .PARAMETER AllVersions
+        Installs into every Visual Studio 2022 or later instead.
+
+    .EXAMPLE
+        PS C:\> .\InstallVsExtension.ps1
+
+        Installs into the latest Visual Studio.
+
+    .EXAMPLE
+        PS C:\> .\InstallVsExtension.ps1 -AllVersions
+
+        Installs into every Visual Studio 2022 or later.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/InstallVsExtension.md
+#>
+
 # Based on https://gist.github.com/ScottHutchinson/b22339c3d3688da5c9b477281e258400
 # Based on http://nuts4.net/post/automated-download-and-installation-of-visual-studio-extensions-via-powershell
-#
-# Usage:
-#   .\InstallVsExtension.ps1               # installs into the latest Visual Studio only
-#   .\InstallVsExtension.ps1 -AllVersions  # installs into every Visual Studio 2022+ instance
 param(
     [switch] $AllVersions
 )

@@ -1,3 +1,23 @@
+<#
+    .SYNOPSIS
+        Replaces every email address in a database with a single one.
+
+    .DESCRIPTION
+        DESTRUCTIVE: for anonymising sandboxes only, never production.
+        Takes no parameters: set the server, database, credentials and address in the script first.
+
+    .EXAMPLE
+        PS C:\> .\Invoke-D365ImpersonateEmail.ps1
+
+        Overwrites the email columns of the configured database.
+
+    .NOTES
+        Requires dbatools.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Invoke-D365ImpersonateEmail.md
+#>
+
 # Load the dbatools module
 Import-Module dbatools
 

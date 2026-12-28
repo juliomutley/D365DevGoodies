@@ -25,6 +25,14 @@ again afterwards.
 Every function does nothing when its host is not running, so callers need no checks of their own, and
 stopping twice is harmless.
 
+## Examples
+
+```powershell
+. .\D365WebHost.ps1; Stop-D365WebHost
+```
+
+Loads the functions, then stops IIS Express and the AOS app pool.
+
 ## Notes
 
 - Runs in Windows PowerShell 5.1 only; see [Running the scripts](README.md#running-the-scripts).

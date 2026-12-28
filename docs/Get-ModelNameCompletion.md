@@ -30,3 +30,11 @@ What has been typed so far. Matched as a prefix, case-insensitively.
 `string`, optional, default `'K:\AosService\PackagesLocalDirectory'`
 
 Directory to scan. Only when it does not exist is d365fo.tools asked for the path, since loading it takes several seconds.
+
+## Examples
+
+```powershell
+.\Get-ModelNameCompletion.ps1 -WordToComplete "VFF"
+```
+
+Returns the suggestions for "VFF", to test the completion.

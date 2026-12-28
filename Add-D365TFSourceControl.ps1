@@ -1,15 +1,17 @@
 <#
-.SYNOPSIS
-    Adds missing xml files of a single model to TFVC.
+    .SYNOPSIS
+        Adds missing xml files of a single model to TFVC.
 
-.PARAMETER Model
-    Package folder name.
+    .PARAMETER Model
+        Package folder name.
 
-.EXAMPLE
-    .\Add-D365TFSourceControl.ps1 -Model "MyModel"
+    .EXAMPLE
+        PS C:\> .\Add-D365TFSourceControl.ps1 -Model "MyModel"
 
-.LINK
-    https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Add-D365TFSourceControl.md
+        Adds the missing xml files of the "MyModel" model.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Add-D365TFSourceControl.md
 #>
 
 #Requires -PSEdition Desktop

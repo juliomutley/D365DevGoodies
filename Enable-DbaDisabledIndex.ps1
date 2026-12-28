@@ -1,21 +1,23 @@
 <#
-.SYNOPSIS
-    Re-enables the disabled indexes in one database on the local SQL Server.
+    .SYNOPSIS
+        Re-enables the disabled indexes in one database on the local SQL Server.
 
-.DESCRIPTION
-    Rebuilds every index on each affected table, not only the disabled ones.
+    .DESCRIPTION
+        Rebuilds every index on each affected table, not only the disabled ones.
 
-.PARAMETER Database
-    Database to fix. Exact name, no wildcards.
+    .PARAMETER Database
+        Database to fix. Exact name, no wildcards.
 
-.PARAMETER SqlInstance
-    Default: 'localhost'.
+    .PARAMETER SqlInstance
+        Default: 'localhost'.
 
-.EXAMPLE
-    .\Enable-DbaDisabledIndex.ps1 -Database AXDB -WhatIf
+    .EXAMPLE
+        PS C:\> .\Enable-DbaDisabledIndex.ps1 -Database AXDB -WhatIf
 
-.LINK
-    https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Enable-DbaDisabledIndex.md
+        Shows which tables would be rebuilt, without changing anything.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Enable-DbaDisabledIndex.md
 #>
 
 #Requires -Modules dbatools

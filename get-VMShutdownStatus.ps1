@@ -1,5 +1,22 @@
-# Run with Windows PowerShell 5.1 (powershell.exe), never PowerShell 7 (pwsh), to stay consistent with the
-# other D365DevGoodies scripts: powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "& '.\get-VMShutdownStatus.ps1'"
+<#
+    .SYNOPSIS
+        Lists the Azure VMs that have no auto-shutdown schedule.
+
+    .DESCRIPTION
+        Installs the Az modules it needs and prompts you to sign in.
+
+    .EXAMPLE
+        PS C:\> .\get-VMShutdownStatus.ps1
+
+        Lists the VMs in the current subscription.
+
+    .NOTES
+        Run it in Windows PowerShell 5.1.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/get-VMShutdownStatus.md
+#>
+
 #Requires -PSEdition Desktop
 
 install-module AzureAd

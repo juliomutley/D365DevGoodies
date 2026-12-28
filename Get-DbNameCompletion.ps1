@@ -1,27 +1,32 @@
 <#
-.SYNOPSIS
-    Tab-completion source for database-name parameters. Not meant to be run by hand.
+    .SYNOPSIS
+        Tab-completion source for database-name parameters. Not meant to be run by hand.
 
-.DESCRIPTION
-    Suggests the databases on the instance. Returns nothing instead of failing.
-    Wire it up above the parameter:
+    .DESCRIPTION
+        Suggests the databases on the instance. Returns nothing instead of failing.
+        Wire it up above the parameter:
 
-        [ArgumentCompleter({ param($c, $p, $w, $a, $f) & "$PSScriptRoot\Get-DbNameCompletion.ps1" -WordToComplete $w -BoundParameters $f })]
+            [ArgumentCompleter({ param($c, $p, $w, $a, $f) & "$PSScriptRoot\Get-DbNameCompletion.ps1" -WordToComplete $w -BoundParameters $f })]
 
-.PARAMETER WordToComplete
-    What has been typed so far; matched as a prefix.
+    .PARAMETER WordToComplete
+        What has been typed so far; matched as a prefix.
 
-.PARAMETER BoundParameters
-    The caller's bound parameters; a typed -SqlInstance is used from here.
+    .PARAMETER BoundParameters
+        The caller's bound parameters; a typed -SqlInstance is used from here.
 
-.PARAMETER SqlInstance
-    Instance to query otherwise. Default: '.'.
+    .PARAMETER SqlInstance
+        Instance to query otherwise. Default: '.'.
 
-.PARAMETER IncludeSystem
-    Also offers the system databases.
+    .PARAMETER IncludeSystem
+        Also offers the system databases.
 
-.LINK
-    https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Get-DbNameCompletion.md
+    .EXAMPLE
+        PS C:\> .\Get-DbNameCompletion.ps1 -WordToComplete "Ax"
+
+        Returns the suggestions for "Ax", to test the completion.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Get-DbNameCompletion.md
 #>
 param(
     [string]$WordToComplete = '',

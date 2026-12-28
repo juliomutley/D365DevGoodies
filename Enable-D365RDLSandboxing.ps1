@@ -1,4 +1,21 @@
-# Run as Administrator
+<#
+    .SYNOPSIS
+        Enables RDL sandboxing in SSRS and restarts the service.
+
+    .DESCRIPTION
+        Does nothing if sandboxing is already configured.
+
+    .EXAMPLE
+        PS C:\> .\Enable-D365RDLSandboxing.ps1
+
+        Adds the RDLSandboxing settings to RSReportServer.config.
+
+    .NOTES
+        Run it elevated.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Enable-D365RDLSandboxing.md
+#>
 
 # Path to RSReportServer.config
 $configPath = "C:\Program Files\Microsoft SQL Server Reporting Services\SSRS\ReportServer\RSReportServer.config"

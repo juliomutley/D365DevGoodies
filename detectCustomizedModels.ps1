@@ -1,3 +1,16 @@
+<#
+    .SYNOPSIS
+        Lists the customizable, non-Microsoft models on disk.
+
+    .EXAMPLE
+        PS C:\> .\detectCustomizedModels.ps1
+
+        Prints the name of each customizable model.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/detectCustomizedModels.md
+#>
+
 # Define the root directory
 $rootDir = "K:\AOSService\PackagesLocalDirectory"
 

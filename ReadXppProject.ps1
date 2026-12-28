@@ -1,3 +1,22 @@
+<#
+    .SYNOPSIS
+        Moves the files of an X++ project to another folder.
+
+    .DESCRIPTION
+        UNFINISHED: set $destinationDirectory in the script before using it.
+
+    .PARAMETER ProjectFile
+        Path of the project file.
+
+    .EXAMPLE
+        PS C:\> .\ReadXppProject.ps1 -ProjectFile "D:\MyProject\MyProject.rnrproj"
+
+        Moves the files listed in the project.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/ReadXppProject.md
+#>
+
 param (
     [Parameter(Mandatory=$true, HelpMessage="Xpp project file path and name")]
     [string]$ProjectFile

@@ -1,21 +1,23 @@
 <#
-.SYNOPSIS
-    Sets an Azure DevOps work item to "Closed" with closed status "Removed".
+    .SYNOPSIS
+        Sets an Azure DevOps work item to "Closed" with closed status "Removed".
 
-.PARAMETER WorkItemId
-    ID of the work item.
+    .PARAMETER WorkItemId
+        ID of the work item.
 
-.PARAMETER Organization
-    Azure DevOps organization name, not its URL.
+    .PARAMETER Organization
+        Azure DevOps organization name, not its URL.
 
-.EXAMPLE
-    .\Remove-ADOWorkitem.ps1 -WorkItemId 53500
+    .EXAMPLE
+        PS C:\> .\Remove-ADOWorkitem.ps1 -WorkItemId 53500
 
-.NOTES
-    Requires the Azure CLI.
+        Closes work item 53500.
 
-.LINK
-    https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Remove-ADOWorkitem.md
+    .NOTES
+        Requires the Azure CLI.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Remove-ADOWorkitem.md
 #>
 
 param (

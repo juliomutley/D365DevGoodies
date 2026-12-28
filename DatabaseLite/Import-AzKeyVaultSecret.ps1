@@ -1,5 +1,25 @@
-# Run with Windows PowerShell 5.1 (powershell.exe), never PowerShell 7 (pwsh), to stay consistent with the
-# other D365DevGoodies scripts: powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "& '.\Import-AzKeyVaultSecret.ps1'"
+<#
+    .SYNOPSIS
+        Imports secrets from CSV files into Azure Key Vault.
+
+    .DESCRIPTION
+        Reads one CSV per vault, named after the vault. Overwrites secrets that already exist.
+
+    .PARAMETER directoryPath
+        Folder with the CSV files. Default: a DatabaseLite folder beside the script.
+
+    .EXAMPLE
+        PS C:\> .\Import-AzKeyVaultSecret.ps1 -directoryPath "D:\Secrets"
+
+        Imports every CSV in D:\Secrets.
+
+    .NOTES
+        Run it in Windows PowerShell 5.1. Requires the Az.Accounts and Az.KeyVault modules.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Import-AzKeyVaultSecret.md
+#>
+
 #Requires -PSEdition Desktop
 
 [CmdletBinding()]

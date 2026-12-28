@@ -1,27 +1,31 @@
 <#
-.SYNOPSIS
-    Adds untracked xml files of the configured models to TFVC.
+    .SYNOPSIS
+        Adds untracked xml files of the configured models to TFVC.
 
-.DESCRIPTION
-    Runs "tf add" in each model folder. Models without a descriptor on disk are skipped.
+    .DESCRIPTION
+        Runs "tf add" in each model folder. Models without a descriptor on disk are skipped.
 
-.PARAMETER Models
-    Package folder names. Default: ModelsToBuild from models.json.
+    .PARAMETER Models
+        Package folder names. Default: ModelsToBuild from models.json.
 
-.PARAMETER PackagesLocalDirectory
-    Default: the D365 environment's packages directory.
+    .PARAMETER PackagesLocalDirectory
+        Default: the D365 environment's packages directory.
 
-.PARAMETER TfExePath
-    Path to TF.exe. Pass it if already known; finding it is slow.
+    .PARAMETER TfExePath
+        Path to TF.exe. Pass it if already known; finding it is slow.
 
-.EXAMPLE
-    .\Add-D365SourceControl.ps1
+    .EXAMPLE
+        PS C:\> .\Add-D365SourceControl.ps1
 
-.EXAMPLE
-    .\Add-D365SourceControl.ps1 -Models 'FleetManagement'
+        Adds the untracked xml files of every ModelsToBuild model.
 
-.LINK
-    https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Add-D365SourceControl.md
+    .EXAMPLE
+        PS C:\> .\Add-D365SourceControl.ps1 -Models 'FleetManagement'
+
+        Adds the untracked xml files of one model.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Add-D365SourceControl.md
 #>
 
 #Requires -PSEdition Desktop

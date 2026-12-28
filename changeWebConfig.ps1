@@ -1,3 +1,28 @@
+<#
+    .SYNOPSIS
+        Points the local AOS at another database by editing web.config.
+
+    .DESCRIPTION
+        Writes the password in plain text. Backs up the original file the first time.
+
+    .PARAMETER DBServerDBName
+        Server and database, as "server\database".
+
+    .PARAMETER UserName
+        SQL login.
+
+    .PARAMETER Password
+        Password of that login.
+
+    .EXAMPLE
+        PS C:\> .\changeWebConfig.ps1 -DBServerDBName "myserver\AxDb" -UserName "axdbadmin" -Password $password
+
+        Connects the local AOS to AxDb on myserver.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/changeWebConfig.md
+#>
+
 param (
     [Parameter(Mandatory=$true)]
     [string]$DBServerDBName,

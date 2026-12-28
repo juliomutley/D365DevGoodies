@@ -1,3 +1,20 @@
+<#
+    .SYNOPSIS
+        Defines a function that calculates the SHA-256 hash of a bacpac model.xml.
+
+    .DESCRIPTION
+        Dot-source it, then call Get-BacpacModelHash with -modelXmlPath.
+
+    .EXAMPLE
+        PS C:\> . .\Get-BacpacModelHash.ps1; Get-BacpacModelHash -modelXmlPath "D:\Temp\model.xml"
+
+        Prints and returns the hash of the file.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Get-BacpacModelHash.md
+#>
+
+
 function Get-BacpacModelHash {
     param (
         [Parameter(Mandatory=$true)]

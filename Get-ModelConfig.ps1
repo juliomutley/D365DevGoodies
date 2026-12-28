@@ -1,19 +1,21 @@
 <#
-.SYNOPSIS
-    Reads the model lists from models.json.
+    .SYNOPSIS
+        Reads the model lists from models.json.
 
-.DESCRIPTION
-    Returns ModelsToBuild and ModelsToUndoChanges. If the file is missing, creates it from the template and
-    throws, so that you fill in real names first.
+    .DESCRIPTION
+        Returns ModelsToBuild and ModelsToUndoChanges. If the file is missing, creates it from the template and
+        throws, so that you fill in real names first.
 
-.PARAMETER Path
-    File to read. Default: models.json beside this script.
+    .PARAMETER Path
+        File to read. Default: models.json beside this script.
 
-.EXAMPLE
-    (& .\Get-ModelConfig.ps1).ModelsToBuild
+    .EXAMPLE
+        PS C:\> (& .\Get-ModelConfig.ps1).ModelsToBuild
 
-.LINK
-    https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Get-ModelConfig.md
+        Returns the packages to compile.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Get-ModelConfig.md
 #>
 
 [CmdletBinding()]

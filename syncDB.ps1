@@ -1,24 +1,26 @@
 <#
-.SYNOPSIS
-    Runs a full database sync with SQL Server and Defender tuned for speed.
+    .SYNOPSIS
+        Runs a full database sync with SQL Server and Defender tuned for speed.
 
-.DESCRIPTION
-    Restores the original SQL Server and Defender settings afterwards, even if the sync fails.
+    .DESCRIPTION
+        Restores the original SQL Server and Defender settings afterwards, even if the sync fails.
 
-.PARAMETER DbName
-    Database whose MAXDOP is tuned; the sync always uses the environment's own database. Default: 'AxDb'.
+    .PARAMETER DbName
+        Database whose MAXDOP is tuned; the sync always uses the environment's own database. Default: 'AxDb'.
 
-.PARAMETER LogPath
-    Log directory. DELETED before each run. Default: syncLog in the packages directory.
+    .PARAMETER LogPath
+        Log directory. DELETED before each run. Default: syncLog in the packages directory.
 
-.EXAMPLE
-    .\syncDB.ps1
+    .EXAMPLE
+        PS C:\> .\syncDB.ps1
 
-.NOTES
-    Run elevated in Windows PowerShell 5.1.
+        Syncs the local environment.
 
-.LINK
-    https://github.com/juliomutley/D365DevGoodies/blob/main/docs/syncDB.md
+    .NOTES
+        Run elevated in Windows PowerShell 5.1.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/syncDB.md
 #>
 
 #Requires -PSEdition Desktop

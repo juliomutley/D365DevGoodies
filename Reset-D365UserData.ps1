@@ -1,24 +1,28 @@
 <#
-.SYNOPSIS
-    Truncates saved form setups, last values, personalisations and the user log.
+    .SYNOPSIS
+        Truncates saved form setups, last values, personalisations and the user log.
 
-.DESCRIPTION
-    UNRECOVERABLE. Development databases only. D365 recreates the data on demand.
+    .DESCRIPTION
+        UNRECOVERABLE. Development databases only. D365 recreates the data on demand.
 
-.PARAMETER SqlInstance
-    Default: '.'.
+    .PARAMETER SqlInstance
+        Default: '.'.
 
-.PARAMETER DatabaseName
-    Default: 'AxDb'.
+    .PARAMETER DatabaseName
+        Default: 'AxDb'.
 
-.EXAMPLE
-    .\Reset-D365UserData.ps1
+    .EXAMPLE
+        PS C:\> .\Reset-D365UserData.ps1
 
-.EXAMPLE
-    .\Reset-D365UserData.ps1 -DatabaseName 'AxDb_Newest'
+        Truncates the tables in AxDb.
 
-.LINK
-    https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Reset-D365UserData.md
+    .EXAMPLE
+        PS C:\> .\Reset-D365UserData.ps1 -DatabaseName 'AxDb_Newest'
+
+        Truncates the tables in a restored copy.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Reset-D365UserData.md
 #>
 
 #Requires -PSEdition Desktop

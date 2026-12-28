@@ -1,15 +1,17 @@
 <#
-.SYNOPSIS
-    Finds an MSI-installed application by name and uninstalls it after confirmation.
+    .SYNOPSIS
+        Finds an MSI-installed application by name and uninstalls it after confirmation.
 
-.PARAMETER SoftwareName
-    Full or partial name.
+    .PARAMETER SoftwareName
+        Full or partial name.
 
-.EXAMPLE
-    .\Remove-WindowsApp.ps1 -SoftwareName "Example Software"
+    .EXAMPLE
+        PS C:\> .\Remove-WindowsApp.ps1 -SoftwareName "Example Software"
 
-.LINK
-    https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Remove-WindowsApp.md
+        Finds "Example Software" and, after confirmation, uninstalls it.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Remove-WindowsApp.md
 #>
 
 param (

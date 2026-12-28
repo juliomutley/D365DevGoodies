@@ -1,34 +1,38 @@
 <#
-.SYNOPSIS
-    Unattended full refresh: get latest, compile all models, sync the database, refresh entities.
+    .SYNOPSIS
+        Unattended full refresh: get latest, compile all models, sync the database, refresh entities.
 
-.DESCRIPTION
-    Models come from models.json. Takes hours; logs a transcript to d:\temp.
-    The entity refresh runs only when tenantId, clientId and secretKey are all given.
+    .DESCRIPTION
+        Models come from models.json. Takes hours; logs a transcript to d:\temp.
+        The entity refresh runs only when tenantId, clientId and secretKey are all given.
 
-.PARAMETER tenantId
-    Microsoft Entra tenant id.
+    .PARAMETER tenantId
+        Microsoft Entra tenant id.
 
-.PARAMETER clientId
-    Entra application (client) id.
+    .PARAMETER clientId
+        Entra application (client) id.
 
-.PARAMETER secretKey
-    Client secret of that application.
+    .PARAMETER secretKey
+        Client secret of that application.
 
-.PARAMETER ResetUserData
-    Truncates the user-data tables first (see Reset-D365UserData.ps1). Unrecoverable. Default: off.
+    .PARAMETER ResetUserData
+        Truncates the user-data tables first (see Reset-D365UserData.ps1). Unrecoverable. Default: off.
 
-.EXAMPLE
-    .\dailyRunAll.ps1
+    .EXAMPLE
+        PS C:\> .\dailyRunAll.ps1
 
-.EXAMPLE
-    .\dailyRunAll.ps1 -tenantId $tenant -clientId $client -secretKey $secret
+        Runs the full refresh, without the entity refresh.
 
-.NOTES
-    Run elevated in Windows PowerShell 5.1. Needs the d365-resources repo alongside this one.
+    .EXAMPLE
+        PS C:\> .\dailyRunAll.ps1 -tenantId $tenant -clientId $client -secretKey $secret
 
-.LINK
-    https://github.com/juliomutley/D365DevGoodies/blob/main/docs/dailyRunAll.md
+        Runs the full refresh and then refreshes the entity list.
+
+    .NOTES
+        Run elevated in Windows PowerShell 5.1. Needs the d365-resources repo alongside this one.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/dailyRunAll.md
 #>
 
 #Requires -PSEdition Desktop

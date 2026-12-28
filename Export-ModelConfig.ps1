@@ -1,27 +1,31 @@
 <#
-.SYNOPSIS
-    Generates or refreshes models.json from the packages on disk.
+    .SYNOPSIS
+        Generates or refreshes models.json from the packages on disk.
 
-.DESCRIPTION
-    Finds customizable, non-Microsoft packages and merges them into the file, keeping existing entries.
+    .DESCRIPTION
+        Finds customizable, non-Microsoft packages and merges them into the file, keeping existing entries.
 
-.PARAMETER PackagesLocalDirectory
-    Directory to scan. Default: the D365 environment's packages directory.
+    .PARAMETER PackagesLocalDirectory
+        Directory to scan. Default: the D365 environment's packages directory.
 
-.PARAMETER Path
-    File to write. Default: models.json beside this script.
+    .PARAMETER Path
+        File to write. Default: models.json beside this script.
 
-.PARAMETER Force
-    Rewrites both lists from disk, discarding manual edits.
+    .PARAMETER Force
+        Rewrites both lists from disk, discarding manual edits.
 
-.EXAMPLE
-    .\Export-ModelConfig.ps1 -WhatIf
+    .EXAMPLE
+        PS C:\> .\Export-ModelConfig.ps1 -WhatIf
 
-.EXAMPLE
-    .\Export-ModelConfig.ps1
+        Previews the changes without writing.
 
-.LINK
-    https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Export-ModelConfig.md
+    .EXAMPLE
+        PS C:\> .\Export-ModelConfig.ps1
+
+        Merges newly found packages into models.json.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Export-ModelConfig.md
 #>
 
 #Requires -PSEdition Desktop

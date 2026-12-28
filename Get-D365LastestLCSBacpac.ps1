@@ -1,5 +1,22 @@
-# Run with Windows PowerShell 5.1 (powershell.exe), never PowerShell 7 (pwsh): d365fo.tools loads
-# .NET Framework assemblies and fails under pwsh with misleading path errors.
+<#
+    .SYNOPSIS
+        Downloads the latest LCS database backup to D:\BacPac.
+
+    .DESCRIPTION
+        Copies it through the Azure storage account configured in d365fo.tools.
+
+    .EXAMPLE
+        PS C:\> .\Get-D365LastestLCSBacpac.ps1
+
+        Downloads the latest backup.
+
+    .NOTES
+        Run it in Windows PowerShell 5.1. Requires d365fo.tools.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Get-D365LastestLCSBacpac.md
+#>
+
 #Requires -PSEdition Desktop
 
 # Ensure the folder exists

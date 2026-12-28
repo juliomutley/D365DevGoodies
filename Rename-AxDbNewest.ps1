@@ -1,24 +1,28 @@
 <#
-.SYNOPSIS
-    Promotes a restored database to AxDb, keeping the current one as AxDb_old.
+    .SYNOPSIS
+        Promotes a restored database to AxDb, keeping the current one as AxDb_old.
 
-.DESCRIPTION
-    DESTRUCTIVE: permanently drops the previous AxDb_old. Restarts SQL Server and the D365 services.
+    .DESCRIPTION
+        DESTRUCTIVE: permanently drops the previous AxDb_old. Restarts SQL Server and the D365 services.
 
-.PARAMETER AxDBNewest
-    Database to promote. Default: 'AxDbNewest'.
+    .PARAMETER AxDBNewest
+        Database to promote. Default: 'AxDbNewest'.
 
-.EXAMPLE
-    .\Rename-AxDbNewest.ps1
+    .EXAMPLE
+        PS C:\> .\Rename-AxDbNewest.ps1
 
-.EXAMPLE
-    .\Rename-AxDbNewest.ps1 -AxDBNewest 'AxDb_Restored_20260728'
+        Promotes AxDbNewest to AxDb.
 
-.NOTES
-    Run elevated. Requires dbatools.
+    .EXAMPLE
+        PS C:\> .\Rename-AxDbNewest.ps1 -AxDBNewest 'AxDb_Restored_20260728'
 
-.LINK
-    https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Rename-AxDbNewest.md
+        Promotes another restored copy to AxDb.
+
+    .NOTES
+        Run elevated. Requires dbatools.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Rename-AxDbNewest.md
 #>
 param(
     [ArgumentCompleter({ param($c, $p, $w, $a, $f) & "$PSScriptRoot\Get-DbNameCompletion.ps1" -WordToComplete $w -BoundParameters $f })]

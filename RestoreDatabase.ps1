@@ -1,3 +1,23 @@
+<#
+    .SYNOPSIS
+        Generates the T-SQL that restores a backup as AxDB_Newest.
+
+    .DESCRIPTION
+        Only prints the script: remove -OutputScriptOnly to actually restore.
+        Takes no parameters: set the backup file and drives in the script first.
+
+    .EXAMPLE
+        PS C:\> .\RestoreDatabase.ps1
+
+        Prints the restore script.
+
+    .NOTES
+        Requires dbatools.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/RestoreDatabase.md
+#>
+
 # Define the path to the backup file
 $backupFile="S:\MSSQL_BACKUP\AxDb_202410282327.bak"
 

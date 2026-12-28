@@ -85,9 +85,9 @@ Every script in the repo, grouped by purpose. **PS 5.1** = needs Windows PowerSh
 | --- | --- | --- |
 | [`Get-ModelConfig.ps1`](docs/Get-ModelConfig.md) | Loads and validates `models.json`; returns `ModelsToBuild` / `ModelsToUndoChanges` | Seeds from the template and throws if the file is absent |
 | [`Export-ModelConfig.ps1`](docs/Export-ModelConfig.md) | Generates/merges `models.json` from package descriptors | `-WhatIf`, `-Force`, `-Path`, `-PackagesLocalDirectory` |
-| `detectCustomizedModels.ps1` | Lists customizable non-Microsoft models | **hardcoded** `K:\AosService\PackagesLocalDirectory` |
+| [`detectCustomizedModels.ps1`](docs/detectCustomizedModels.md) | Lists customizable non-Microsoft models | **hardcoded** `K:\AosService\PackagesLocalDirectory` |
 | `models.template.json` | Committed placeholder for `models.json` | |
-| `ReadXppProject.ps1` | Reads the `Content` entries of an X++ project file and relocates the files they point to | `-ProjectFile`. **Unfinished:** it uses `$destinationDirectory`, which is never defined, so set it before use |
+| [`ReadXppProject.ps1`](docs/ReadXppProject.md) | Reads the `Content` entries of an X++ project file and relocates the files they point to | `-ProjectFile`. **Unfinished:** it uses `$destinationDirectory`, which is never defined, so set it before use |
 
 ### Source control (TFVC)
 
@@ -104,50 +104,51 @@ Every script in the repo, grouped by purpose. **PS 5.1** = needs Windows PowerSh
 | [`Reset-D365UserData.ps1`](docs/Reset-D365UserData.md) | Truncates the four disposable user-data tables (`formRunConfiguration`, `SysLastValue`, `SysUserLog`, `sysPersonalization`) | PS 5.1. `-SqlInstance` (`.`), `-DatabaseName` (`AxDb`). `truncate` is unrecoverable — dev only |
 | [`Prepare-D365DevelopmentDatabaseUpdate.ps1`](docs/Prepare-D365DevelopmentDatabaseUpdate.md) | Pre-update maintenance: installs modules, deploys Ola Hallengren maintenance, sets Simple recovery/change tracking, repoints batch config, purges batch/staging/temp data, truncates the log | Admin + sysadmin. `-DatabaseName` (`axdb`), `-ShrinkData` (slow). Destructive |
 | [`importBacPac.ps1`](docs/importBacPac.md) | Imports a `.bacpac` into `AxDB_Newest` with SqlPackage, boosting SQL memory (40%) and MAXDOP during the import | PS 5.1, **hardcoded** `D:\BacPac\PreProd.bacpac`. Runs `disableservices.ps1` first |
-| `Get-D365LastestLCSBacpac.ps1` | Downloads the latest LCS database backup to `D:\BacPac` via AzCopy | PS 5.1, **hardcoded** destination |
-| `RestoreDatabase.ps1` | Restore a `.bak` into `AxDB_Newest` | **hardcoded** paths/drives; uses **`-OutputScriptOnly`**, so it only prints the T-SQL — remove that flag to actually restore |
+| [`Get-D365LastestLCSBacpac.ps1`](docs/Get-D365LastestLCSBacpac.md) | Downloads the latest LCS database backup to `D:\BacPac` via AzCopy | PS 5.1, **hardcoded** destination |
+| [`RestoreDatabase.ps1`](docs/RestoreDatabase.md) | Restore a `.bak` into `AxDB_Newest` | **hardcoded** paths/drives; uses **`-OutputScriptOnly`**, so it only prints the T-SQL — remove that flag to actually restore |
 | [`Rename-AxDbNewest.ps1`](docs/Rename-AxDbNewest.md) | Promotes a restored database to `AxDb`, keeping the old one as `AxDb_old` (dropping any earlier `AxDb_old`) | Admin. `-AxDBNewest` (`AxDbNewest`). Stops services, bounces SQL Server |
-| `moveDbFile.ps1` | Shrinks the log, then moves the data and log files to other drives | `-dbName` (`AxDb`). **hardcoded** `G:` data and `H:` log drives |
-| `Set-TempDbConfig.ps1` | Sizes TempDB: one data file per core, total 20% of `AxDb` used space, growth disabled | |
+| [`moveDbFile.ps1`](docs/moveDbFile.md) | Shrinks the log, then moves the data and log files to other drives | `-dbName` (`AxDb`). **hardcoded** `G:` data and `H:` log drives |
+| [`Set-TempDbConfig.ps1`](docs/Set-TempDbConfig.md) | Sizes TempDB: one data file per core, total 20% of `AxDb` used space, growth disabled | |
 | [`Enable-DbaDisabledIndex.ps1`](docs/Enable-DbaDisabledIndex.md) | Rebuilds tables that have disabled indexes (`ALTER INDEX ALL … REBUILD`) | `-Database` (required), `-SqlInstance` (`localhost`), supports `-WhatIf` |
-| `takeSnapshot.ps1` / `RestoreSnapshot.ps1` | Create / restore a database snapshot of `AxDB` (one-liners over dbatools; restore uses `-Force`) | |
-| `Get-BacpacModelHash.ps1` | Defines `Get-BacpacModelHash`: SHA-256 of a bacpac `model.xml` | `-modelXmlPath`. Dot-source it; the file holds only the function |
+| [`takeSnapshot.ps1`](docs/takeSnapshot.md) / [`RestoreSnapshot.ps1`](docs/RestoreSnapshot.md) | Create / restore a database snapshot of `AxDB` (one-liners over dbatools; restore uses `-Force`) | |
+| [`Get-BacpacModelHash.ps1`](docs/Get-BacpacModelHash.md) | Defines `Get-BacpacModelHash`: SHA-256 of a bacpac `model.xml` | `-modelXmlPath`. Dot-source it; the file holds only the function |
 | [`Get-DbNameCompletion.ps1`](docs/Get-DbNameCompletion.md) | Powers Tab-completion of database-name parameters | Not run directly |
 | [`Get-ModelNameCompletion.ps1`](docs/Get-ModelNameCompletion.md) | Powers Tab-completion of `-Model` on `Invoke-D365ModelCompile.ps1` | Not run directly |
-| `DatabaseLite/Invoke-D365ImpersonateEmail.ps1` | Replaces every email column value with one address, for anonymising sandboxes | **hardcoded** server, database and credentials (masked placeholders) plus the impersonation address. Destructive |
+| [`DatabaseLite/Import-AzKeyVaultSecret.ps1`](docs/Import-AzKeyVaultSecret.md) | Imports secrets into Azure Key Vault from CSV files, one per vault | PS 5.1. `-directoryPath`. Prompts to sign in. The CSV files are plain text: never commit them |
+| [`DatabaseLite/Invoke-D365ImpersonateEmail.ps1`](docs/Invoke-D365ImpersonateEmail.md) | Replaces every email column value with one address, for anonymising sandboxes | **hardcoded** server, database and credentials (masked placeholders) plus the impersonation address. Destructive |
 
 ### Services and web host
 
 | Script | Purpose | Notes |
 | --- | --- | --- |
 | [`D365WebHost.ps1`](docs/D365WebHost.md) | Dot-sourced library: `Stop-D365IISExpress`, `Stop/Start-D365AosAppPool`, `Stop/Start-D365WebHost` | No-ops when the host isn't running; the app-pool functions need Admin |
-| `disableServices.ps1` | Stops the web hosts and the D365 services and sets them to Disabled | PS 5.1 |
-| `enableServices.ps1` | Sets the services to Automatic, starts them plus SSRS and the AOS app pool | PS 5.1. IIS Express is left for Visual Studio to start |
-| `stopServices.ps1` | `disableServices.ps1` + kill `Batch`/`xppcAgent` + `iisreset /stop` | |
-| `startServices.ps1` | Thin wrapper over `enableServices.ps1` | |
-| `RestartServices.ps1` | Disable services → kill `Batch` → restart SQL Server → enable services → `iisreset` | |
+| [`disableServices.ps1`](docs/disableServices.md) | Stops the web hosts and the D365 services and sets them to Disabled | PS 5.1 |
+| [`enableServices.ps1`](docs/enableServices.md) | Sets the services to Automatic, starts them plus SSRS and the AOS app pool | PS 5.1. IIS Express is left for Visual Studio to start |
+| [`stopServices.ps1`](docs/stopServices.md) | `disableServices.ps1` + kill `Batch`/`xppcAgent` + `iisreset /stop` | |
+| [`startServices.ps1`](docs/startServices.md) | Thin wrapper over `enableServices.ps1` | |
+| [`RestartServices.ps1`](docs/RestartServices.md) | Disable services → kill `Batch` → restart SQL Server → enable services → `iisreset` | |
 
 ### Windows, Visual Studio and VM upkeep
 
 | Script | Purpose | Notes |
 | --- | --- | --- |
-| `updateApps.ps1` | `choco upgrade all`, updates Visual Studio (`dotnet-vs`), runs `InstallVsExtension.ps1`, then Windows Update | **Reboots** (`-AutoReboot`). Called by `dailyRunAll.ps1` from the sibling `d365-resources` repo |
-| `InstallVsExtension.ps1` | Downloads and installs VS extensions into the latest VS (or all VS 2022+ instances) | `-AllVersions` |
-| `runWindowsUpdate.ps1` | Installs/updates `PSWindowsUpdate`, then runs Microsoft Update | No auto-reboot |
-| `Clear-WindowsUpdateCache.ps1` | Empties `SoftwareDistribution\Download` and reports GB freed | Admin |
-| `set-Cypher.ps1` | Adds the TLS ECDHE cipher suites needed to fix Windows Update error `0x80072efe` and PowerShell module installs | PS 5.1, Admin. **Restarts the computer** if it changes anything |
+| [`updateApps.ps1`](docs/updateApps.md) | `choco upgrade all`, updates Visual Studio (`dotnet-vs`), runs `InstallVsExtension.ps1`, then Windows Update | **Reboots** (`-AutoReboot`). Called by `dailyRunAll.ps1` from the sibling `d365-resources` repo |
+| [`InstallVsExtension.ps1`](docs/InstallVsExtension.md) | Downloads and installs VS extensions into the latest VS (or all VS 2022+ instances) | `-AllVersions` |
+| [`runWindowsUpdate.ps1`](docs/runWindowsUpdate.md) | Installs/updates `PSWindowsUpdate`, then runs Microsoft Update | No auto-reboot |
+| [`Clear-WindowsUpdateCache.ps1`](docs/Clear-WindowsUpdateCache.md) | Empties `SoftwareDistribution\Download` and reports GB freed | Admin |
+| [`set-Cypher.ps1`](docs/set-Cypher.md) | Adds the TLS ECDHE cipher suites needed to fix Windows Update error `0x80072efe` and PowerShell module installs | PS 5.1, Admin. **Restarts the computer** if it changes anything |
 | [`Remove-WindowsApp.ps1`](docs/Remove-WindowsApp.md) | Uninstalls an MSI application by name match, with confirmation | `-SoftwareName` (required). Uses `Win32_Product` |
-| `downloadPU.ps1` | Downloads a platform-update zip via AzCopy and extracts it to `D:\` | PS 5.1. **hardcoded** `$SASLink` and `$DestinationFileName` placeholders |
-| `get-VMShutdownStatus.ps1` | Connects to Azure and lists VMs without an auto-shutdown schedule | PS 5.1. Installs Az modules; prompts to sign in |
+| [`downloadPU.ps1`](docs/downloadPU.md) | Downloads a platform-update zip via AzCopy and extracts it to `D:\` | PS 5.1. **hardcoded** `$SASLink` and `$DestinationFileName` placeholders |
+| [`get-VMShutdownStatus.ps1`](docs/get-VMShutdownStatus.md) | Connects to Azure and lists VMs without an auto-shutdown schedule | PS 5.1. Installs Az modules; prompts to sign in |
 | `UpdateDevEnvWindowsTaskScheduler.xml` | Task Scheduler definition: runs `dailyRunAll.ps1 -verbose` weekly at 11:00, highest privileges | Import it, then fix the **hardcoded** `K:\git\D365DevGoodies` path and the schedule |
 
 ### SSRS and web config
 
 | Script | Purpose | Notes |
 | --- | --- | --- |
-| `Enable-D365RDLSandboxing.ps1` | Adds an `RDLSandboxing` block to `RSReportServer.config` and restarts SSRS | Admin. Idempotent |
-| `Remove-D365SSRSReport.ps1` | Deletes `/Dynamics/<report>` from SSRS with `Remove-RsCatalogItem` | `-reportName`. Needs the `ReportingServicesTools` module |
-| `changeWebConfig.ps1` | Rewrites the DB server/name and SQL credentials in the AOS `web.config` (backs it up once as `web___DEV___.config`) | `-DBServerDBName` as `server\db`, `-UserName`, `-Password` (all required). **hardcoded** `K:\AosService\WebRoot`. Password is written in plain text |
+| [`Enable-D365RDLSandboxing.ps1`](docs/Enable-D365RDLSandboxing.md) | Adds an `RDLSandboxing` block to `RSReportServer.config` and restarts SSRS | Admin. Idempotent |
+| [`Remove-D365SSRSReport.ps1`](docs/Remove-D365SSRSReport.md) | Deletes `/Dynamics/<report>` from SSRS with `Remove-RsCatalogItem` | `-reportName` (required). A wildcard lists the matches and asks first. Needs the `ReportingServicesTools` module |
+| [`changeWebConfig.ps1`](docs/changeWebConfig.md) | Rewrites the DB server/name and SQL credentials in the AOS `web.config` (backs it up once as `web___DEV___.config`) | `-DBServerDBName` as `server\db`, `-UserName`, `-Password` (all required). **hardcoded** `K:\AosService\WebRoot`. Password is written in plain text |
 
 ### `DatabaseLite/`
 

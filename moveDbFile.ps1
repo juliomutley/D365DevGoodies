@@ -1,3 +1,24 @@
+<#
+    .SYNOPSIS
+        Moves the data and log files of a database to other drives.
+
+    .DESCRIPTION
+        Shrinks the log first. Drives are set in the script: G: for data, H: for logs.
+
+    .PARAMETER dbName
+        Database to move. Default: 'AxDb'.
+
+    .EXAMPLE
+        PS C:\> .\moveDbFile.ps1
+
+        Moves the files of AxDb.
+
+    .NOTES
+        Run it elevated. Requires dbatools.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/moveDbFile.md
+#>
 
 param(
     [ArgumentCompleter({ param($c, $p, $w, $a, $f) & "$PSScriptRoot\Get-DbNameCompletion.ps1" -WordToComplete $w -BoundParameters $f })]

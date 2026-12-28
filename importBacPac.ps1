@@ -1,19 +1,21 @@
 <#
-.SYNOPSIS
-    Imports a BACPAC file into AxDB_Newest on the local SQL Server.
+    .SYNOPSIS
+        Imports a BACPAC file into AxDB_Newest on the local SQL Server.
 
-.DESCRIPTION
-    Takes no parameters: set $bacpacFile in the script first. Stops the D365 services and does not
-    start them again.
+    .DESCRIPTION
+        Takes no parameters: set $bacpacFile in the script first. Stops the D365 services and does not
+        start them again.
 
-.EXAMPLE
-    .\importBacPac.ps1
+    .EXAMPLE
+        PS C:\> .\importBacPac.ps1
 
-.NOTES
-    Requires d365fo.tools and dbatools.
+        Imports the file set in $bacpacFile.
 
-.LINK
-    https://github.com/juliomutley/D365DevGoodies/blob/main/docs/importBacPac.md
+    .NOTES
+        Requires d365fo.tools and dbatools.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/importBacPac.md
 #>
 
 #Requires -PSEdition Desktop

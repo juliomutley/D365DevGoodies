@@ -1,27 +1,29 @@
 <#
-.SYNOPSIS
-    Builds a model's SSRS reports and publishes them, without Visual Studio.
+    .SYNOPSIS
+        Builds a model's SSRS reports and publishes them, without Visual Studio.
 
-.DESCRIPTION
-    Throws on failure. Compile the model first if its X++ changed.
+    .DESCRIPTION
+        Throws on failure. Compile the model first if its X++ changed.
 
-.PARAMETER Model
-    Package folder name.
+    .PARAMETER Model
+        Package folder name.
 
-.PARAMETER ReportName
-    AxReport names, not design names. Default: every report of the model.
+    .PARAMETER ReportName
+        AxReport names, not design names. Default: every report of the model.
 
-.PARAMETER SkipPublish
-    Generates the RDL files only.
+    .PARAMETER SkipPublish
+        Generates the RDL files only.
 
-.EXAMPLE
-    .\Invoke-D365ReportCompile.ps1 -Model "VFF" -ReportName "VFFCustSalesOrderStatus"
+    .EXAMPLE
+        PS C:\> .\Invoke-D365ReportCompile.ps1 -Model "VFF" -ReportName "VFFCustSalesOrderStatus"
 
-.NOTES
-    Run elevated in Windows PowerShell 5.1.
+        Builds and publishes one report.
 
-.LINK
-    https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Invoke-D365ReportCompile.md
+    .NOTES
+        Run elevated in Windows PowerShell 5.1.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Invoke-D365ReportCompile.md
 #>
 
 #Requires -PSEdition Desktop

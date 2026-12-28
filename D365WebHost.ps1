@@ -1,13 +1,18 @@
 <#
-.SYNOPSIS
-    Functions that stop and start IIS Express and the AOSService app pool.
+    .SYNOPSIS
+        Functions that stop and start IIS Express and the AOSService app pool.
 
-.DESCRIPTION
-    Dot-source it: . "$PSScriptRoot\D365WebHost.ps1"
-    Every function does nothing when its host is not running. The app pool calls need elevation.
+    .DESCRIPTION
+        Dot-source it: . "$PSScriptRoot\D365WebHost.ps1"
+        Every function does nothing when its host is not running. The app pool calls need elevation.
 
-.LINK
-    https://github.com/juliomutley/D365DevGoodies/blob/main/docs/D365WebHost.md
+    .EXAMPLE
+        PS C:\> . .\D365WebHost.ps1; Stop-D365WebHost
+
+        Loads the functions, then stops IIS Express and the AOS app pool.
+
+    .LINK
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/D365WebHost.md
 #>
 
 #Requires -PSEdition Desktop
