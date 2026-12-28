@@ -1,37 +1,27 @@
 <#
 .SYNOPSIS
-    Tab-completion source for database-name parameters.
+    Tab-completion source for database-name parameters. Not meant to be run by hand.
 
 .DESCRIPTION
-    Returns the user databases on a SQL Server instance as CompletionResult objects.
-    Not meant to be run by hand: other scripts attach it to a parameter so that
-    pressing Tab lists the real databases.
+    Suggests the databases on the instance. Returns nothing instead of failing.
+    Wire it up above the parameter:
 
-    Wire it up in the consuming script's param block:
-
-        param(
-            [ArgumentCompleter({ param($c, $p, $w, $a, $f) & "$PSScriptRoot\Get-DbNameCompletion.ps1" -WordToComplete $w -BoundParameters $f })]
-            [string]$DatabaseName = 'AxDb'
-        )
-
-    This is the single place that knows how to list databases - change it here, never in
-    a caller. Completion only suggests; it does not restrict what can be typed.
-
-    Never throws: with no dbatools or no reachable SQL Server it returns nothing, so
-    Tab simply falls back to file-name completion instead of printing an error mid-line.
+        [ArgumentCompleter({ param($c, $p, $w, $a, $f) & "$PSScriptRoot\Get-DbNameCompletion.ps1" -WordToComplete $w -BoundParameters $f })]
 
 .PARAMETER WordToComplete
-    What has been typed so far. Matched as a prefix, case-insensitively.
+    What has been typed so far; matched as a prefix.
 
 .PARAMETER BoundParameters
-    The caller's $fakeBoundParameters. When the user has already typed -SqlInstance
-    that instance is queried; otherwise the local default instance ('.').
+    The caller's bound parameters; a typed -SqlInstance is used from here.
 
 .PARAMETER SqlInstance
-    Instance to query when BoundParameters carries no SqlInstance. Defaults to '.'.
+    Instance to query otherwise. Default: '.'.
 
 .PARAMETER IncludeSystem
-    Also offer master, model, msdb and tempdb.
+    Also offers the system databases.
+
+.LINK
+    https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Get-DbNameCompletion.md
 #>
 param(
     [string]$WordToComplete = '',

@@ -28,6 +28,8 @@ PowerShell scripts that automate the care and feeding of a **Dynamics 365 Financ
 .\Invoke-D365ModelCompile.ps1 -Model "MyModel"
 ```
 
+Each script has short built-in help (`Get-Help .\syncDB.ps1`); the details are in [`docs/`](docs/README.md), which `Get-Help .\syncDB.ps1 -Online` opens.
+
 ## Configuring models
 
 The packages to compile and to TF-undo live in **`models.json`** at the repo root. Both keys are arrays of package **folder** names under `PackagesLocalDirectory` (not the inner model names from the descriptor):
@@ -46,9 +48,9 @@ The packages to compile and to TF-undo live in **`models.json`** at the repo roo
 
 | Script | What it does |
 | --- | --- |
-| `dailyRunAll.ps1` | Full refresh: update PS modules → stop VS/IIS → purge disposable tables → TF undo → get latest → compile all → DB sync → start services → open browser. Logs a transcript to `D:\temp\`, and can refresh OData/DMF entities (`-tenantId`/`-clientId`/`-secretKey`). Built to run unattended. |
-| `UpdateDevAll.ps1` | The same TF + compile + sync path without the transcript or entity refresh. `-NoSync` skips TF and the sync (clean + compile only); `-ResetUserData` truncates the user-data tables first. |
-| `Invoke-D365ModelCompile.ps1` | Single-model compile (clean → labels → X++ with XRef → best practices). Ignores `models.json`. Throws on failure. |
+| [`dailyRunAll.ps1`](docs/dailyRunAll.md) | Full refresh: update PS modules → stop VS/IIS → purge disposable tables → TF undo → get latest → compile all → DB sync → start services → open browser. Logs a transcript to `D:\temp\`, and can refresh OData/DMF entities (`-tenantId`/`-clientId`/`-secretKey`). Built to run unattended. |
+| [`UpdateDevAll.ps1`](docs/UpdateDevAll.md) | The same TF + compile + sync path without the transcript or entity refresh. `-NoSync` skips TF and the sync (clean + compile only); `-ResetUserData` truncates the user-data tables first. |
+| [`Invoke-D365ModelCompile.ps1`](docs/Invoke-D365ModelCompile.md) | Single-model compile (clean → labels → X++ with XRef → best practices). Ignores `models.json`. Throws on failure. |
 
 Switches on `Invoke-D365ModelCompile.ps1` — note the defaults:
 
@@ -70,19 +72,19 @@ Every script in the repo, grouped by purpose. **PS 5.1** = needs Windows PowerSh
 
 | Script | Purpose | Notes |
 | --- | --- | --- |
-| `dailyRunAll.ps1` | Full unattended refresh (see above) | `-ResetUserData`, `-tenantId/-clientId/-secretKey` |
-| `UpdateDevAll.ps1` | TF undo/get-latest + compile + sync | `-NoSync`, `-ResetUserData` |
-| `Invoke-D365ModelCompile.ps1` | Compile one model: clean → labels → X++ (XRef) → best practices | `-Model` (required), `-ResetUserData`, `-SkipBestPractice`, `-DisableDefender`, `-ShowElapsedTime`, `-RestartWebHost`, `-PackagesLocalDirectory` |
-| `Invoke-D365ReportCompile.ps1` | Generate RDL with `reportsc.exe` and publish to SSRS without opening Visual Studio | `-Model` (required), `-ReportName` (default `*`), `-SkipPublish`. Run the model compile first — it reads `<Model>\bin` |
-| `syncDB.ps1` | Database sync with SQL memory/MAXDOP and Defender tuned, restored in `finally` | `-DbName` (MAXDOP scope only), `-LogPath` (wiped each run) |
-| `Invoke-D365RefreshEntities.ps1` | Opens the `VFFDevEntityListRefresh` menu item in a browser to refresh the data entity list | PS 5.1. `-MenuItem`, `-Url`. Needs the VFFDevTools model deployed and an interactive signed-in browser |
+| [`dailyRunAll.ps1`](docs/dailyRunAll.md) | Full unattended refresh (see above) | `-ResetUserData`, `-tenantId/-clientId/-secretKey` |
+| [`UpdateDevAll.ps1`](docs/UpdateDevAll.md) | TF undo/get-latest + compile + sync | `-NoSync`, `-ResetUserData` |
+| [`Invoke-D365ModelCompile.ps1`](docs/Invoke-D365ModelCompile.md) | Compile one model: clean → labels → X++ (XRef) → best practices | `-Model` (required), `-ResetUserData`, `-SkipBestPractice`, `-DisableDefender`, `-ShowElapsedTime`, `-RestartWebHost` |
+| [`Invoke-D365ReportCompile.ps1`](docs/Invoke-D365ReportCompile.md) | Generate RDL with `reportsc.exe` and publish to SSRS without opening Visual Studio | `-Model` (required), `-ReportName` (default `*`), `-SkipPublish`. Run the model compile first — it reads `<Model>\bin` |
+| [`syncDB.ps1`](docs/syncDB.md) | Database sync with SQL memory/MAXDOP and Defender tuned, restored in `finally` | `-DbName` (MAXDOP scope only), `-LogPath` (wiped each run) |
+| [`Invoke-D365RefreshEntities.ps1`](docs/Invoke-D365RefreshEntities.md) | Runs the `VFFDevEntityListRefresh` class through SysClassRunner in a browser to refresh the data entity list | PS 5.1. `-ClassName`, `-Url`. Needs the VFFDevTools model deployed and an interactive signed-in browser |
 
 ### Model configuration
 
 | Script | Purpose | Notes |
 | --- | --- | --- |
-| `Get-ModelConfig.ps1` | Loads and validates `models.json`; returns `ModelsToBuild` / `ModelsToUndoChanges` | Seeds from the template and throws if the file is absent |
-| `Export-ModelConfig.ps1` | Generates/merges `models.json` from package descriptors | `-WhatIf`, `-Force`, `-Path`, `-PackagesLocalDirectory` |
+| [`Get-ModelConfig.ps1`](docs/Get-ModelConfig.md) | Loads and validates `models.json`; returns `ModelsToBuild` / `ModelsToUndoChanges` | Seeds from the template and throws if the file is absent |
+| [`Export-ModelConfig.ps1`](docs/Export-ModelConfig.md) | Generates/merges `models.json` from package descriptors | `-WhatIf`, `-Force`, `-Path`, `-PackagesLocalDirectory` |
 | `detectCustomizedModels.ps1` | Lists customizable non-Microsoft models | **hardcoded** `K:\AosService\PackagesLocalDirectory` |
 | `models.template.json` | Committed placeholder for `models.json` | |
 | `ReadXppProject.ps1` | Reads the `Content` entries of an X++ project file and relocates the files they point to | `-ProjectFile`. **Unfinished:** it uses `$destinationDirectory`, which is never defined, so set it before use |
@@ -91,33 +93,34 @@ Every script in the repo, grouped by purpose. **PS 5.1** = needs Windows PowerSh
 
 | Script | Purpose | Notes |
 | --- | --- | --- |
-| `Add-D365SourceControl.ps1` | `tf add` untracked XML files for each model (default: `ModelsToBuild`) — typically labels/metadata a compile just produced | `-Models`, `-PackagesLocalDirectory`, `-TfExePath` (pass it in to skip a slow `TF.exe` scan). Skips models with no descriptor |
-| `Add-D365TFSourceControl.ps1` | The same idea for a single model, located via the latest VS installation | `-Model` (required) |
-| `Remove-ADOWorkitem.ps1` | Closes an Azure DevOps work item with `ClosedStatus = Removed` via the `az` CLI | `-WorkItemId` (required), `-Organization` (**hardcoded** default `MyOrganization`). Runs `az login` |
+| [`Add-D365SourceControl.ps1`](docs/Add-D365SourceControl.md) | `tf add` untracked XML files for each model (default: `ModelsToBuild`) — typically labels/metadata a compile just produced | `-Models`, `-PackagesLocalDirectory`, `-TfExePath` (pass it in to skip a slow `TF.exe` scan). Skips models with no descriptor |
+| [`Add-D365TFSourceControl.ps1`](docs/Add-D365TFSourceControl.md) | The same idea for a single model, located via the latest VS installation | `-Model` (required) |
+| [`Remove-ADOWorkitem.ps1`](docs/Remove-ADOWorkitem.md) | Closes an Azure DevOps work item with `ClosedStatus = Removed` via the `az` CLI | `-WorkItemId` (required), `-Organization` (**hardcoded** default `MyOrganization`). Runs `az login` |
 
 ### Database
 
 | Script | Purpose | Notes |
 | --- | --- | --- |
-| `Reset-D365UserData.ps1` | Truncates the four disposable user-data tables (`formRunConfiguration`, `SysLastValue`, `SysUserLog`, `sysPersonalization`) | PS 5.1. `-SqlInstance` (`.`), `-DatabaseName` (`AxDb`). `truncate` is unrecoverable — dev only |
-| `Prepare-D365DevelopmentDatabaseUpdate.ps1` | Pre-update maintenance: installs modules, deploys Ola Hallengren maintenance, sets Simple recovery/change tracking, repoints batch config, purges batch/staging/temp data, truncates the log | Admin + sysadmin. `-DatabaseName` (`axdb`), `-ShrinkData` (slow). Destructive |
-| `importBacPac.ps1` | Imports a `.bacpac` into `AxDB_Newest` with SqlPackage, boosting SQL memory (40%) and MAXDOP during the import | PS 5.1, **hardcoded** `D:\BacPac\PreProd.bacpac`. Runs `disableservices.ps1` first |
+| [`Reset-D365UserData.ps1`](docs/Reset-D365UserData.md) | Truncates the four disposable user-data tables (`formRunConfiguration`, `SysLastValue`, `SysUserLog`, `sysPersonalization`) | PS 5.1. `-SqlInstance` (`.`), `-DatabaseName` (`AxDb`). `truncate` is unrecoverable — dev only |
+| [`Prepare-D365DevelopmentDatabaseUpdate.ps1`](docs/Prepare-D365DevelopmentDatabaseUpdate.md) | Pre-update maintenance: installs modules, deploys Ola Hallengren maintenance, sets Simple recovery/change tracking, repoints batch config, purges batch/staging/temp data, truncates the log | Admin + sysadmin. `-DatabaseName` (`axdb`), `-ShrinkData` (slow). Destructive |
+| [`importBacPac.ps1`](docs/importBacPac.md) | Imports a `.bacpac` into `AxDB_Newest` with SqlPackage, boosting SQL memory (40%) and MAXDOP during the import | PS 5.1, **hardcoded** `D:\BacPac\PreProd.bacpac`. Runs `disableservices.ps1` first |
 | `Get-D365LastestLCSBacpac.ps1` | Downloads the latest LCS database backup to `D:\BacPac` via AzCopy | PS 5.1, **hardcoded** destination |
 | `RestoreDatabase.ps1` | Restore a `.bak` into `AxDB_Newest` | **hardcoded** paths/drives; uses **`-OutputScriptOnly`**, so it only prints the T-SQL — remove that flag to actually restore |
-| `Rename-AxDbNewest.ps1` | Promotes a restored database to `AxDb`, keeping the old one as `AxDb_old` (dropping any earlier `AxDb_old`) | Admin. `-AxDBNewest` (`AxDbNewest`). Stops services, bounces SQL Server |
+| [`Rename-AxDbNewest.ps1`](docs/Rename-AxDbNewest.md) | Promotes a restored database to `AxDb`, keeping the old one as `AxDb_old` (dropping any earlier `AxDb_old`) | Admin. `-AxDBNewest` (`AxDbNewest`). Stops services, bounces SQL Server |
 | `moveDbFile.ps1` | Shrinks the log, then moves the data and log files to other drives | `-dbName` (`AxDb`). **hardcoded** `G:` data and `H:` log drives |
 | `Set-TempDbConfig.ps1` | Sizes TempDB: one data file per core, total 20% of `AxDb` used space, growth disabled | |
-| `Enable-DbaDisabledIndex.ps1` | Rebuilds tables that have disabled indexes (`ALTER INDEX ALL … REBUILD`) | `-Database` (required), `-SqlInstance` (`localhost`), supports `-WhatIf` |
+| [`Enable-DbaDisabledIndex.ps1`](docs/Enable-DbaDisabledIndex.md) | Rebuilds tables that have disabled indexes (`ALTER INDEX ALL … REBUILD`) | `-Database` (required), `-SqlInstance` (`localhost`), supports `-WhatIf` |
 | `takeSnapshot.ps1` / `RestoreSnapshot.ps1` | Create / restore a database snapshot of `AxDB` (one-liners over dbatools; restore uses `-Force`) | |
 | `Get-BacpacModelHash.ps1` | Defines `Get-BacpacModelHash`: SHA-256 of a bacpac `model.xml` | `-modelXmlPath`. Dot-source it; the file holds only the function |
-| `Get-DbNameCompletion.ps1` | Powers Tab-completion of database-name parameters | Not run directly |
+| [`Get-DbNameCompletion.ps1`](docs/Get-DbNameCompletion.md) | Powers Tab-completion of database-name parameters | Not run directly |
+| [`Get-ModelNameCompletion.ps1`](docs/Get-ModelNameCompletion.md) | Powers Tab-completion of `-Model` on `Invoke-D365ModelCompile.ps1` | Not run directly |
 | `DatabaseLite/Invoke-D365ImpersonateEmail.ps1` | Replaces every email column value with one address, for anonymising sandboxes | **hardcoded** server, database and credentials (masked placeholders) plus the impersonation address. Destructive |
 
 ### Services and web host
 
 | Script | Purpose | Notes |
 | --- | --- | --- |
-| `D365WebHost.ps1` | Dot-sourced library: `Stop-D365IISExpress`, `Stop/Start-D365AosAppPool`, `Stop/Start-D365WebHost` | No-ops when the host isn't running; the app-pool functions need Admin |
+| [`D365WebHost.ps1`](docs/D365WebHost.md) | Dot-sourced library: `Stop-D365IISExpress`, `Stop/Start-D365AosAppPool`, `Stop/Start-D365WebHost` | No-ops when the host isn't running; the app-pool functions need Admin |
 | `disableServices.ps1` | Stops the web hosts and the D365 services and sets them to Disabled | PS 5.1 |
 | `enableServices.ps1` | Sets the services to Automatic, starts them plus SSRS and the AOS app pool | PS 5.1. IIS Express is left for Visual Studio to start |
 | `stopServices.ps1` | `disableServices.ps1` + kill `Batch`/`xppcAgent` + `iisreset /stop` | |
@@ -133,7 +136,7 @@ Every script in the repo, grouped by purpose. **PS 5.1** = needs Windows PowerSh
 | `runWindowsUpdate.ps1` | Installs/updates `PSWindowsUpdate`, then runs Microsoft Update | No auto-reboot |
 | `Clear-WindowsUpdateCache.ps1` | Empties `SoftwareDistribution\Download` and reports GB freed | Admin |
 | `set-Cypher.ps1` | Adds the TLS ECDHE cipher suites needed to fix Windows Update error `0x80072efe` and PowerShell module installs | PS 5.1, Admin. **Restarts the computer** if it changes anything |
-| `Remove-WindowsApp.ps1` | Uninstalls an MSI application by name match, with confirmation | `-SoftwareName` (required). Uses `Win32_Product` |
+| [`Remove-WindowsApp.ps1`](docs/Remove-WindowsApp.md) | Uninstalls an MSI application by name match, with confirmation | `-SoftwareName` (required). Uses `Win32_Product` |
 | `downloadPU.ps1` | Downloads a platform-update zip via AzCopy and extracts it to `D:\` | PS 5.1. **hardcoded** `$SASLink` and `$DestinationFileName` placeholders |
 | `get-VMShutdownStatus.ps1` | Connects to Azure and lists VMs without an auto-shutdown schedule | PS 5.1. Installs Az modules; prompts to sign in |
 | `UpdateDevEnvWindowsTaskScheduler.xml` | Task Scheduler definition: runs `dailyRunAll.ps1 -verbose` weekly at 11:00, highest privileges | Import it, then fix the **hardcoded** `K:\git\D365DevGoodies` path and the schedule |

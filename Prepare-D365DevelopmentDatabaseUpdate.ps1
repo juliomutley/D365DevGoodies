@@ -1,56 +1,27 @@
 ﻿<#
 .SYNOPSIS
-    Prepares a D365 F&O development database for an environment update.
+    Purges and reconfigures a D365 development database before an environment update.
 
 .DESCRIPTION
-    Run against a local D365 F&O dev VM before refreshing the environment. The script:
-
-      1. Installs/updates the dbatools and d365fo.tools modules.
-      2. Verifies the shell is elevated and the caller is sysadmin on the local
-         instance, aborting before anything destructive runs if either fails.
-      3. Raises SQL Server max memory to 40% of RAM for the maintenance run,
-         then drops it to 15% at the end so the AOS has room to work.
-      4. Deploys Ola Hallengren's maintenance solution to master.
-      5. Applies dev-friendly database settings: Simple recovery, AUTO_CLOSE OFF,
-         AUTO_UPDATE_STATISTICS_ASYNC OFF, and CHANGE_TRACKING ON (2-day retention).
-      6. Repoints batch configuration (SYSSERVERCONFIG / BATCHSERVERGROUP) at this
-         machine and re-enables all users except axrunner and Guest.
-      7. Purges disposable data: batch/DMF/log tables, completed batch jobs,
-         *staging and *tmp tables, and T<n>/DMF_<n> leftover temp tables.
-      8. Optionally shrinks data files and rebuilds fragmented indexes (-ShrinkData).
-      9. Truncates the transaction log.
-
-    Destructive by design — it truncates and deletes data. Never point it at production.
+    DESTRUCTIVE: truncates and deletes data. Never point it at production.
 
 .PARAMETER DatabaseName
-    Database to prepare. Defaults to 'axdb'.
+    Default: 'axdb'.
 
 .PARAMETER ShrinkData
-    Also shrink the data files and run IndexOptimize (offline index rebuilds).
-    Off by default: both are slow and I/O heavy, and shrinking re-fragments the
-    indexes the rebuild then has to fix. Enable it when reclaiming disk space
-    matters more than run time. The log shrink runs either way.
+    Also shrinks the data files and rebuilds indexes. Slow. Default: off.
 
 .EXAMPLE
     .\Prepare-D365DevelopmentDatabaseUpdate.ps1
 
-    Purge and reconfigure AxDb, skipping the shrink/rebuild pass.
-
 .EXAMPLE
     .\Prepare-D365DevelopmentDatabaseUpdate.ps1 -DatabaseName 'AxDB_Newest' -ShrinkData
 
-    Full pass including data file shrink and index rebuild.
-
 .NOTES
-- Run it with Windows PowerShell 5.1 (`powershell.exe`), never PowerShell 7 (`pwsh`): d365fo.tools loads
-  .NET Framework assemblies, and under `pwsh` the D365 tooling fails with misleading path errors. A
-  `#Requires -PSEdition Desktop` line makes `pwsh` refuse to start the script with a clear message.
-  From a `pwsh` or VS Code terminal:
-  `powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "& '.\Prepare-D365DevelopmentDatabaseUpdate.ps1'"`
-    Requires local admin (installs modules to AllUsers) and sysadmin on the local
-    SQL Server instance; both are checked up front and the script throws rather
-    than running partially. Populate $LargeTables to also age out rows older than
-    two months from custom high-volume tables.
+    Run elevated in Windows PowerShell 5.1. Needs sysadmin on the local SQL Server.
+
+.LINK
+    https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Prepare-D365DevelopmentDatabaseUpdate.md
 #>
 
 #Requires -PSEdition Desktop

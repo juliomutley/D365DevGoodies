@@ -1,31 +1,21 @@
 <#
 .SYNOPSIS
-    Updates the state of a specified Azure DevOps work item to "Closed".
-
-.DESCRIPTION
-    This script logs into Azure, configures the Azure DevOps organization, 
-    and updates the state of a specified work item to "Closed" with the 
-    "Microsoft.VSTS.CodeReview.ClosedStatus" field set to "Removed".
+    Sets an Azure DevOps work item to "Closed" with closed status "Removed".
 
 .PARAMETER WorkItemId
-    The ID of the work item to update. This parameter is mandatory.
+    ID of the work item.
 
-.PARAMETER OrganizationUrl
-    The URL of the Azure DevOps organization. This parameter is optional. 
-    If not provided, the default value "https://dev.azure.com/MyOrganization/" will be used.
-
-.EXAMPLE
-    .\script.ps1 -WorkItemId 53500
-    Logs into Azure, configures the Azure DevOps organization, and updates 
-    the work item with ID 53500 to "Closed".
+.PARAMETER Organization
+    Azure DevOps organization name, not its URL.
 
 .EXAMPLE
-    .\script.ps1 -WorkItemId 53500 -OrganizationUrl "https://dev.azure.com/MyOrganization/"
-    Logs into Azure, configures the specified Azure DevOps organization, and updates 
-    the work item with ID 53500 to "Closed".
+    .\Remove-ADOWorkitem.ps1 -WorkItemId 53500
 
 .NOTES
-    Ensure you have the Azure CLI installed and authenticated before running this script.
+    Requires the Azure CLI.
+
+.LINK
+    https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Remove-ADOWorkitem.md
 #>
 
 param (

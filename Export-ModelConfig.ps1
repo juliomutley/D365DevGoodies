@@ -1,58 +1,27 @@
 <#
 .SYNOPSIS
-Generates or refreshes models.json by discovering customizable packages in the packages local directory.
+    Generates or refreshes models.json from the packages on disk.
 
 .DESCRIPTION
-Walks every `<package>\Descriptor\*.xml` under the packages local directory and keeps the packages
-whose descriptor marks them customizable and non-Microsoft (`Customization = Allow` and
-`Publisher <> Microsoft Corporation`) -- the same test Detect-CustomizedModels uses. The package
-FOLDER name is written, since that is what the orchestrator scripts resolve paths against.
-
-By default the write is a merge and is never destructive:
-
-  * packages already listed keep their exact current placement, so an undo-only entry stays
-    undo-only;
-  * newly discovered packages are added to both lists and reported, so you can prune the ones you
-    do not want compiled;
-  * entries in the file with no matching folder on disk are kept, but warned about.
-
-Use -Force to discard that curation and rewrite both lists purely from what is on disk.
+    Finds customizable, non-Microsoft packages and merges them into the file, keeping existing entries.
 
 .PARAMETER PackagesLocalDirectory
-Packages local directory to scan. Defaults to the D365 environment settings, falling back to
-`K:\AosService\PackagesLocalDirectory`.
+    Directory to scan. Default: the D365 environment's packages directory.
 
 .PARAMETER Path
-Config file to write. Defaults to `models.json` beside this script.
+    File to write. Default: models.json beside this script.
 
 .PARAMETER Force
-Rewrite both lists from discovery instead of merging, discarding any manual curation.
+    Rewrites both lists from disk, discarding manual edits.
 
 .EXAMPLE
-.\Export-ModelConfig.ps1 -WhatIf
-
-Previews the changes without writing.
+    .\Export-ModelConfig.ps1 -WhatIf
 
 .EXAMPLE
-.\Export-ModelConfig.ps1
+    .\Export-ModelConfig.ps1
 
-Merges newly discovered packages into the existing models.json.
-
-.EXAMPLE
-.\Export-ModelConfig.ps1 -Force
-
-Regenerates models.json from disk, dropping manual edits.
-
-.NOTES
-- Run it with Windows PowerShell 5.1 (`powershell.exe`), never PowerShell 7 (`pwsh`): d365fo.tools loads
-  .NET Framework assemblies, and under `pwsh` the D365 tooling fails with misleading path errors. A
-  `#Requires -PSEdition Desktop` line makes `pwsh` refuse to start the script with a clear message.
-  From a `pwsh` or VS Code terminal:
-  `powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "& '.\Export-ModelConfig.ps1'"`
-- d365fo.tools is optional; without it the fallback packages local directory is used.
-- models.json is gitignored -- environment-specific model names stay off the repository.
-- Companion: Get-ModelConfig.ps1 reads the file the orchestrator scripts consume.
-
+.LINK
+    https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Export-ModelConfig.md
 #>
 
 #Requires -PSEdition Desktop

@@ -1,22 +1,15 @@
 <#
 .SYNOPSIS
-    Uninstalls a specified MSI-based application from the system.
-
-.DESCRIPTION
-    This script locates an installed application using WMI based on a partial or full name match,
-    prompts the user for confirmation, and then proceeds with uninstallation if approved.
+    Finds an MSI-installed application by name and uninstalls it after confirmation.
 
 .PARAMETER SoftwareName
-    The name (or partial name) of the software to search for and uninstall.
+    Full or partial name.
 
 .EXAMPLE
-    .\UninstallApp.ps1 -SoftwareName "Example Software"
+    .\Remove-WindowsApp.ps1 -SoftwareName "Example Software"
 
-    This command searches for an installed application whose name matches "Example Software"
-    and, after confirmation, uninstalls it.
-
-.NOTES
-    Use caution with Win32_Product as it can trigger reconfigurations of installed MSI apps.
+.LINK
+    https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Remove-WindowsApp.md
 #>
 
 param (

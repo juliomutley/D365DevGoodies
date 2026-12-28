@@ -1,30 +1,19 @@
 <#
 .SYNOPSIS
-This script imports a BACPAC file into a SQL Server database.
+    Imports a BACPAC file into AxDB_Newest on the local SQL Server.
 
 .DESCRIPTION
-The script imports a BACPAC file into a SQL Server database using the SqlPackage.exe utility. It also sets the maximum degree of parallelism (MaxDop) and maximum memory for the SQL Server instance.
-
-.PARAMETER bacpacFile
-The path of the BACPAC file to import.
+    Takes no parameters: set $bacpacFile in the script first. Stops the D365 services and does not
+    start them again.
 
 .EXAMPLE
-.\importBacPac.ps1 -bacpacFile "L:\DB Backup\AxDb_Newest.bacpac"
-Imports the BACPAC file located at "L:\DB Backup\AxDb_Newest.bacpac" into the SQL Server database.
+    .\importBacPac.ps1
 
 .NOTES
-- Run it with Windows PowerShell 5.1 (`powershell.exe`), never PowerShell 7 (`pwsh`): d365fo.tools loads
-  .NET Framework assemblies, and under `pwsh` the D365 tooling fails with misleading path errors. A
-  `#Requires -PSEdition Desktop` line makes `pwsh` refuse to start the script with a clear message.
-  From a `pwsh` or VS Code terminal:
-  `powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "& '.\importBacPac.ps1'"`
-- This script requires the SqlPackage.exe utility to be installed on the system.
-- The script uses the dbatools module for setting MaxDop and MaxMemory values.
+    Requires d365fo.tools and dbatools.
 
 .LINK
-SqlPackage.exe: https://docs.microsoft.com/en-us/sql/tools/sqlpackage/sqlpackage?view=sql-server-ver15
-dbatools module: https://dbatools.io/
-
+    https://github.com/juliomutley/D365DevGoodies/blob/main/docs/importBacPac.md
 #>
 
 #Requires -PSEdition Desktop
