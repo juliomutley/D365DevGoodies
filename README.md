@@ -8,7 +8,6 @@ PowerShell scripts that automate the care and feeding of a **Dynamics 365 Financ
 - **Windows PowerShell 5.1** for the scripts that load d365fo.tools (`#Requires -PSEdition Desktop`); do not run those under `pwsh`
 - PowerShell modules (the daily scripts install/update them): [`d365fo.tools`](https://github.com/d365collaborative/d365fo.tools), [`dbatools`](https://dbatools.io), `VSSetup`
 - Visual Studio 2022 (used to locate `TF.exe` for TFVC operations)
-- The [`d365-resources`](https://github.com/) repo cloned **next to** this one (`..\d365-resources`) — `dailyRunAll.ps1` uses its `enableServices.ps1` and `updateApps.ps1`
 - Local SQL Server (`.`) hosting `AxDb`
 
 ## Quick start
@@ -87,7 +86,6 @@ Every script in the repo, grouped by purpose. **PS 5.1** = needs Windows PowerSh
 | [`Export-ModelConfig.ps1`](docs/Export-ModelConfig.md) | Generates/merges `models.json` from package descriptors | `-WhatIf`, `-Force`, `-Path`, `-PackagesLocalDirectory` |
 | [`detectCustomizedModels.ps1`](docs/detectCustomizedModels.md) | Lists customizable non-Microsoft models | **hardcoded** `K:\AosService\PackagesLocalDirectory` |
 | `models.template.json` | Committed placeholder for `models.json` | |
-| [`ReadXppProject.ps1`](docs/ReadXppProject.md) | Reads the `Content` entries of an X++ project file and relocates the files they point to | `-ProjectFile`. **Unfinished:** it uses `$destinationDirectory`, which is never defined, so set it before use |
 
 ### Source control (TFVC)
 
@@ -114,7 +112,6 @@ Every script in the repo, grouped by purpose. **PS 5.1** = needs Windows PowerSh
 | [`Get-BacpacModelHash.ps1`](docs/Get-BacpacModelHash.md) | Defines `Get-BacpacModelHash`: SHA-256 of a bacpac `model.xml` | `-modelXmlPath`. Dot-source it; the file holds only the function |
 | [`Get-DbNameCompletion.ps1`](docs/Get-DbNameCompletion.md) | Powers Tab-completion of database-name parameters | Not run directly |
 | [`Get-ModelNameCompletion.ps1`](docs/Get-ModelNameCompletion.md) | Powers Tab-completion of `-Model` on `Invoke-D365ModelCompile.ps1` | Not run directly |
-| [`DatabaseLite/Import-AzKeyVaultSecret.ps1`](docs/Import-AzKeyVaultSecret.md) | Imports secrets into Azure Key Vault from CSV files, one per vault | PS 5.1. `-directoryPath`. Prompts to sign in. The CSV files are plain text: never commit them |
 | [`DatabaseLite/Invoke-D365ImpersonateEmail.ps1`](docs/Invoke-D365ImpersonateEmail.md) | Replaces every email column value with one address, for anonymising sandboxes | **hardcoded** server, database and credentials (masked placeholders) plus the impersonation address. Destructive |
 
 ### Services and web host
@@ -132,7 +129,7 @@ Every script in the repo, grouped by purpose. **PS 5.1** = needs Windows PowerSh
 
 | Script | Purpose | Notes |
 | --- | --- | --- |
-| [`updateApps.ps1`](docs/updateApps.md) | `choco upgrade all`, updates Visual Studio (`dotnet-vs`), runs `InstallVsExtension.ps1`, then Windows Update | **Reboots** (`-AutoReboot`). Called by `dailyRunAll.ps1` from the sibling `d365-resources` repo |
+| [`updateApps.ps1`](docs/updateApps.md) | `choco upgrade all`, updates Visual Studio (`dotnet-vs`), runs `InstallVsExtension.ps1`, then Windows Update | **Reboots** (`-AutoReboot`). Called by `dailyRunAll.ps1` |
 | [`InstallVsExtension.ps1`](docs/InstallVsExtension.md) | Downloads and installs VS extensions into the latest VS (or all VS 2022+ instances) | `-AllVersions` |
 | [`runWindowsUpdate.ps1`](docs/runWindowsUpdate.md) | Installs/updates `PSWindowsUpdate`, then runs Microsoft Update | No auto-reboot |
 | [`Clear-WindowsUpdateCache.ps1`](docs/Clear-WindowsUpdateCache.md) | Empties `SoftwareDistribution\Download` and reports GB freed | Admin |
@@ -154,7 +151,7 @@ Every script in the repo, grouped by purpose. **PS 5.1** = needs Windows PowerSh
 
 | Script | Purpose | Notes |
 | --- | --- | --- |
-| `Import-AzKeyVaultSecret.ps1` | Reads one `;`-delimited CSV per Key Vault (file name = vault name; columns `Name`, `Secret`) and imports each secret | PS 5.1. `-directoryPath`; prompts for Azure sign-in |
+| [`Import-AzKeyVaultSecret.ps1`](docs/Import-AzKeyVaultSecret.md) | Reads one `;`-delimited CSV per Key Vault (file name = vault name; columns `Name`, `Secret`) and imports each secret | PS 5.1. `-directoryPath` (required); prompts for Azure sign-in. The CSV files are plain text: never commit them |
 | `Invoke-D365ImpersonateEmail.ps1` | See *Database* above | |
 
 ## Design notes
@@ -163,7 +160,6 @@ Every script in the repo, grouped by purpose. **PS 5.1** = needs Windows PowerSh
 - **Failure is a `throw`, not an `exit`**, so an orchestrator can't run on into the sync after a failed build.
 - **Defaults are conservative about data loss:** `truncate table` is opt-in (`-ResetUserData`).
 - **Cleanup always runs.** Defender, SQL memory/MAXDOP and the AOS app pool are restored in `finally` blocks.
-- Scripts reference the sibling repo relatively (`$PSScriptRoot\..\d365-resources`), never by absolute path.
 
 ## Warnings
 

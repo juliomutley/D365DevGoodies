@@ -29,7 +29,7 @@
         Runs the full refresh and then refreshes the entity list.
 
     .NOTES
-        Run elevated in Windows PowerShell 5.1. Needs the d365-resources repo alongside this one.
+        Run elevated in Windows PowerShell 5.1.
 
     .LINK
         https://github.com/juliomutley/D365DevGoodies/blob/main/docs/dailyRunAll.md

@@ -17,7 +17,7 @@ The unattended sibling of UpdateDevAll.ps1. It:
   7. Enables the D365 Windows services and starts the environment.
   8. Opens the environment on the Feature Management page.
   9. Refreshes the OData/DMF entity list, if credentials were supplied.
- 10. Runs the sibling repo's updateApps.ps1.
+ 10. Runs updateApps.ps1.
 
 Model lists come from models.json via Get-ModelConfig.ps1 -- never hardcode them here.
 
@@ -85,8 +85,7 @@ Full refresh, then re-import the Entra application and refresh the DMF entity li
 Requires: d365fo.tools, d365fo.integrations, dbatools, VSSetup (installed on demand); 'code'
 on PATH for the compiler error log, and TF.exe from a VS2022 installation.
 
-enableServices.ps1 and updateApps.ps1 come from the d365-resources repo, expected alongside
-this one at ..\\d365-resources\\365_PowerShell.
+The last step, [updateApps.ps1](updateApps.md), restarts the computer if an update needs it.
 
 Must run elevated -- Set-MpPreference and the SQL Server instance settings both need it.
 

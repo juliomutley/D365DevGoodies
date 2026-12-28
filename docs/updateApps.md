@@ -9,7 +9,7 @@ Updates installed apps, Visual Studio, its extensions and Windows.
 3. Runs [InstallVsExtension.ps1](InstallVsExtension.md) by relative path, so start it from the repository folder.
 4. Installs Windows and Microsoft updates with `-AutoReboot`.
 
-`dailyRunAll.ps1` runs the copy in the `d365-resources` repo, not this one.
+`dailyRunAll.ps1` runs this script as its last step, so a nightly refresh can restart the computer.
 
 ## Examples
 

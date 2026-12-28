@@ -6,7 +6,7 @@ Enables and starts the D365 services, SSRS and the AOS app pool.
 
 Sets `DynamicsAxBatch`, the DMF SSIS helper service, `MR2012ProcessService` and `W3SVC` and `SQLServerReportingServices` to Automatic, then starts them with `Start-D365Environment` and `Start-Service`, and starts the AOSService app pool (see [D365WebHost.ps1](D365WebHost.md)).
 
-This is the single list of services to start: the other scripts call this one, so add a service here only. `dailyRunAll.ps1` is the exception; it uses the copy in the `d365-resources` repo.
+This is the single list of services to start: the other scripts call this one, so add a service here only.
 
 ## Examples
 

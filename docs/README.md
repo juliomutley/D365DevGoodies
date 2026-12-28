@@ -37,7 +37,6 @@ Get-Help .\syncDB.ps1 -Online    # opens the page here
 | [Invoke-D365ReportCompile.ps1](Invoke-D365ReportCompile.md) | Builds a model's SSRS reports and publishes them, without Visual Studio. |
 | [moveDbFile.ps1](moveDbFile.md) | Moves the data and log files of a database to other drives. |
 | [Prepare-D365DevelopmentDatabaseUpdate.ps1](Prepare-D365DevelopmentDatabaseUpdate.md) | Purges and reconfigures a D365 development database before an environment update. |
-| [ReadXppProject.ps1](ReadXppProject.md) | Moves the files of an X++ project to another folder. |
 | [Remove-ADOWorkitem.ps1](Remove-ADOWorkitem.md) | Sets an Azure DevOps work item to "Closed" with closed status "Removed". |
 | [Remove-D365SSRSReport.ps1](Remove-D365SSRSReport.md) | Deletes D365 reports from the local SSRS server. |
 | [Remove-WindowsApp.ps1](Remove-WindowsApp.md) | Finds an MSI-installed application by name and uninstalls it after confirmation. |
