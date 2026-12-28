@@ -1,4 +1,4 @@
-# Update-DevTool.ps1
+# Update-DevMachine.ps1
 
 Updates installed apps, Visual Studio, its extensions and Windows.
 
@@ -24,19 +24,19 @@ Installs the updates without restarting the computer. Updates that need a restar
 ## Examples
 
 ```powershell
-.\Update-DevTool.ps1
+.\Update-DevMachine.ps1
 ```
 
 Updates everything, and restarts if needed.
 
 ```powershell
-.\Update-DevTool.ps1 -WhatIf
+.\Update-DevMachine.ps1 -WhatIf
 ```
 
 Lists the steps without running them.
 
 ```powershell
-.\Update-DevTool.ps1 -NoReboot
+.\Update-DevMachine.ps1 -NoReboot
 ```
 
 Updates everything without restarting.

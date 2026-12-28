@@ -339,7 +339,7 @@ else {
 #endregion Refresh data entities
 
 #Region SO maintenance
-& "$PSScriptRoot\Update-DevTool.ps1"
+& "$PSScriptRoot\Update-DevMachine.ps1"
 #endregion SO maintenance
 
 Set-MpPreference -DisableRealtimeMonitoring $false

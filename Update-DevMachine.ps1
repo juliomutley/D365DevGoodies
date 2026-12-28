@@ -9,17 +9,17 @@
         Installs the updates without restarting; restart later yourself. Default: off.
 
     .EXAMPLE
-        PS C:\> .\Update-DevTool.ps1
+        PS C:\> .\Update-DevMachine.ps1
 
         Updates everything, and restarts if needed.
 
     .EXAMPLE
-        PS C:\> .\Update-DevTool.ps1 -WhatIf
+        PS C:\> .\Update-DevMachine.ps1 -WhatIf
 
         Lists the steps without running them.
 
     .EXAMPLE
-        PS C:\> .\Update-DevTool.ps1 -NoReboot
+        PS C:\> .\Update-DevMachine.ps1 -NoReboot
 
         Updates everything without restarting.
 
@@ -27,7 +27,7 @@
         Run it elevated. Requires Chocolatey and the .NET SDK.
 
     .LINK
-        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Update-DevTool.md
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Update-DevMachine.md
 #>
 
 #Requires -RunAsAdministrator

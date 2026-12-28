@@ -17,7 +17,7 @@ The unattended sibling of Update-D365DevEnvironment.ps1. It:
   7. Enables the D365 Windows services and starts the environment.
   8. Opens the environment on the Feature Management page.
   9. Refreshes the OData/DMF entity list, if credentials were supplied.
- 10. Runs Update-DevTool.ps1.
+ 10. Runs Update-DevMachine.ps1.
 
 Model lists come from models.json via Get-ModelConfig.ps1 -- never hardcode them here.
 
@@ -85,7 +85,7 @@ Full refresh, then re-import the Entra application and refresh the DMF entity li
 Requires: d365fo.tools, d365fo.integrations, dbatools, VSSetup (installed on demand); 'code'
 on PATH for the compiler error log, and TF.exe from a VS2022 installation.
 
-The last step, [Update-DevTool.ps1](Update-DevTool.md), restarts the computer if an update needs it.
+The last step, [Update-DevMachine.ps1](Update-DevMachine.md), restarts the computer if an update needs it.
 
 Must run elevated -- Set-MpPreference and the SQL Server instance settings both need it.
 
@@ -94,7 +94,7 @@ Transcript at d:\\temp\\updateDevLog\<yyyyMMdd>.log.
 
 Real-time monitoring is disabled for the run, since on-access scanning slows compilation
 considerably. Note that Sync-D365Database.ps1 re-enables it in its own finally block, so everything after
-the sync (entity refresh, Update-DevTool.ps1) proceeds with monitoring on -- harmless, as
+the sync (entity refresh, Update-DevMachine.ps1) proceeds with monitoring on -- harmless, as
 compilation is long finished by then.
 
 The compile and the sync are delegated to Invoke-D365ModelCompile.ps1 and Sync-D365Database.ps1 -- change
