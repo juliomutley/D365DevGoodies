@@ -10,7 +10,7 @@ Makes a restored copy (by default `AxDB_Newest`) the live `AxDb`, keeping the cu
 2. Brings `AxDb_old` online if it is offline: SQL Server leaves the files on disk when it drops an offline database.
 3. Stops the D365 services ([Disable-D365Service.ps1](Disable-D365Service.md)), IIS, IIS Express and the leftover Batch processes.
 4. Restarts SQL Server, which drops every connection to `AxDb`, the usual reason a rename fails. Then waits for the databases to come back online.
-5. Drops `AxDb_old`, renames `AxDb` to `AxDb_old`, and renames the source to `AxDb`. Each rename is verified before the next step runs.
+5. Drops `AxDb_old`, renames `AxDb` to `AxDb_old`, and renames the source to `AxDb`. Each rename is verified before the next step runs, and a database that the rename left offline is brought back online.
 6. Starts the D365 services and IIS.
 
 **Destructive:** it permanently drops the previous `AxDb_old`. Dev boxes only.

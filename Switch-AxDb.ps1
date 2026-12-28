@@ -71,6 +71,11 @@ function Rename-Db($Name, $NewName) {
     if ((Test-Db $Name) -or -not (Test-Db $NewName)) {
         throw "Renaming $Name to $NewName did not complete. The D365 services are still stopped: check both databases in SSMS before starting them."
     }
+    # dbatools takes the database offline to rename its files, and only warns if it fails to bring it back
+    if ("$((Get-DbaDatabase -SqlInstance . -Database $NewName).Status)" -like '*Offline*') {
+        Write-Warning "$NewName was left offline by the rename - bringing it online."
+        Set-DbaDbState -SqlInstance . -Database $NewName -Online -Confirm:$false | Out-Null
+    }
     Wait-DbOnline $NewName
 }
 
