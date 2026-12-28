@@ -14,9 +14,12 @@
          file the sync touches and slows it down considerably.
       4. Run the database synchronisation with detailed verbosity, logging to a freshly
          emptied log directory.
-      5. Restore the machine for normal development use: Defender back on, SQL Server
-         max memory down to 15% of RAM, MAXDOP back to 1.
+      5. Restore the machine for normal development use: Defender back on, and SQL Server
+         max memory and the database's MAXDOP back to the values they had before step 2.
       6. Print the total elapsed time.
+
+    The original max memory and MAXDOP are read before anything changes; if either cannot
+    be read, the script stops without touching SQL Server or Defender.
 
     Steps 3-5 run inside a try/finally, so the restore happens even if the sync throws
     or the script is cancelled — the box is never left with Defender off and SQL Server
@@ -97,6 +100,18 @@ if (-not $LogPath) {
 # dbatools refuses self-signed SQL certificates by default; local dev instances use one.
 Set-DbatoolsConfig -FullName 'sql.connection.trustcert' -Value $true -Register
 
+# Remember the current settings so the finally block puts back exactly what was there,
+# not a fixed value. MaxValue is in MB; DatabaseMaxDop is the database-scoped setting that
+# Set-DbaMaxDop -Database changes. Stop before changing anything if either can't be read.
+$originalMaxMemory = (Get-DbaMaxMemory -SqlInstance .).MaxValue
+$originalMaxDop    = (Test-DbaMaxDop -SqlInstance . | Where-Object Database -eq $DbName).DatabaseMaxDop
+
+if ($null -eq $originalMaxMemory -or $null -eq $originalMaxDop) {
+    throw "Could not read the current SQL Server max memory or the MAXDOP of '$DbName'; nothing was changed."
+}
+
+Write-Host "Saved SQL Server max memory: $originalMaxMemory MB, MAXDOP of ${DbName}: $originalMaxDop"
+
 # Memory limits are expressed in MB, so convert from the bytes WMI reports.
 $totalServerMemory = Get-CimInstance -ClassName Win32_ComputerSystem | Select-Object -ExpandProperty TotalPhysicalMemory
 $memoryForSqlServer = ($totalServerMemory * 0.7) / 1024 / 1024
@@ -119,9 +134,10 @@ finally {
     # Always hand the machine back, even if the sync failed or was interrupted.
     Set-MpPreference -DisableRealtimeMonitoring $false
 
-    $memoryForSqlServer = ($totalServerMemory * 0.15) / 1024 / 1024
-    Set-DbaMaxMemory -SqlInstance . -Max $memoryForSqlServer
-    Set-DbaMaxDop -SqlInstance . -Database $DbName -MaxDop 1
+    Set-DbaMaxMemory -SqlInstance . -Max $originalMaxMemory
+    Set-DbaMaxDop -SqlInstance . -Database $DbName -MaxDop $originalMaxDop
+
+    Write-Host "Restored SQL Server max memory: $originalMaxMemory MB, MAXDOP of ${DbName}: $originalMaxDop"
 }
 
 Finished $TaskStartTime
