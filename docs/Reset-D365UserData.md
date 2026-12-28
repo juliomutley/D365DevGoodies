@@ -4,8 +4,8 @@ Truncates the disposable user-data tables in a D365 F&O database.
 
 ## Description
 
-Single source of truth for the "disposable user data" table list. UpdateDevAll.ps1,
-dailyRunAll.ps1 and Invoke-D365ModelCompile.ps1 all call this script for their -ResetUserData
+Single source of truth for the "disposable user data" table list. Update-D365DevEnvironment.ps1,
+Invoke-D365DailyRefresh.ps1 and Invoke-D365ModelCompile.ps1 all call this script for their -ResetUserData
 switch, so a table is added once here and every caller picks it up.
 
 The four tables hold per-user state that is derived from metadata rather than being business

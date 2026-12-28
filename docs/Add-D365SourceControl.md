@@ -12,9 +12,9 @@ touched -- that TFVC does not yet know about.
 
 A model whose Descriptor\\\*.xml is not found yet (not gotten from source control, or not
 built) is skipped silently -- this mirrors the behaviour of the inline loop this script
-replaced in UpdateDevAll.ps1 and dailyRunAll.ps1.
+replaced in Update-D365DevEnvironment.ps1 and Invoke-D365DailyRefresh.ps1.
 
-This is a recipe script in the same vein as Invoke-D365ModelCompile.ps1 and syncDB.ps1:
+This is a recipe script in the same vein as Invoke-D365ModelCompile.ps1 and Sync-D365Database.ps1:
 change the tf-add recipe here, not in the orchestrators that call it.
 
 ## Parameters

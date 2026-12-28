@@ -11,7 +11,7 @@ Sequence:
   1. Checks the shell is elevated and that the source database exists. A
      misspelled name stops here, with the real database names listed, while the
      environment is still untouched.
-  2. Stops the D365 services (disableServices.ps1), IIS, IIS Express and
+  2. Stops the D365 services (Disable-D365Service.ps1), IIS, IIS Express and
      the leftover Batch processes.
   3. Stops and starts SQL Server. Bouncing the engine drops every pending
      connection to AxDb, which is the usual reason a rename fails.

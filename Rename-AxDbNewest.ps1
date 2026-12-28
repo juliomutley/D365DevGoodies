@@ -54,7 +54,7 @@ Write-Host "Found '$AxDBNewest' - promoting it to AxDb." -ForegroundColor Cyan
 
 Write-Host "Stopping D365 F&O services" -ForegroundColor Cyan
 # Stops IIS Express, the AOSService app pool and the D365 services
-& "$PSScriptRoot\disableServices.ps1"
+& "$PSScriptRoot\Disable-D365Service.ps1"
 iisreset /stop
 
 Get-Process Batch -ErrorAction Ignore | Stop-Process -Force
@@ -99,7 +99,7 @@ Write-Host "AxDb is live: $([math]::Round($axDb.SizeMB)) MB, status $($axDb.Stat
 
 Write-Host "Starting D365 F&O services" -ForegroundColor Cyan
 # Sets the D365 services back to Automatic and starts them, plus SSRS and the AOSService app pool
-& "$PSScriptRoot\enableServices.ps1"
+& "$PSScriptRoot\Enable-D365Service.ps1"
 iisreset /start
 
 [system.media.systemsounds]::Hand.play()
