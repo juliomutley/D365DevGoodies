@@ -129,7 +129,7 @@ Every script in the repo, grouped by purpose. **PS 5.1** = needs Windows PowerSh
 
 | Script | Purpose | Notes |
 | --- | --- | --- |
-| [`Update-DevTool.ps1`](docs/Update-DevTool.md) | `choco upgrade all`, updates Visual Studio (`dotnet-vs`), runs `Install-VSExtension.ps1`, then Windows Update | **Reboots** if an update needs it, unless `-NoReboot`. Called by `Invoke-D365DailyRefresh.ps1` |
+| [`Update-DevTool.ps1`](docs/Update-DevTool.md) | `choco upgrade all`, updates Visual Studio (`dotnet-vs`), runs `Install-VSExtension.ps1`, then Windows Update | **Reboots** if an update needs it, unless `-NoReboot`. Supports `-WhatIf`. Admin. Called by `Invoke-D365DailyRefresh.ps1` |
 | [`Install-VSExtension.ps1`](docs/Install-VSExtension.md) | Downloads and installs VS extensions into the latest VS (or all VS 2022+ instances) | `-AllVersions` |
 | [`Clear-WindowsUpdateCache.ps1`](docs/Clear-WindowsUpdateCache.md) | Empties `SoftwareDistribution\Download` and reports GB freed | Admin |
 | [`Add-TlsCipherSuite.ps1`](docs/Add-TlsCipherSuite.md) | Adds the TLS ECDHE cipher suites needed to fix Windows Update error `0x80072efe` and PowerShell module installs | PS 5.1, Admin. **Restarts the computer** if it changes anything |

@@ -35,7 +35,7 @@ if (!(Test-Path -Path $bacpacFile)) {
     exit 1
 }
 
-& ./Disable-D365Service.ps1
+& "$PSScriptRoot\Disable-D365Service.ps1"
 Invoke-D365InstallSqlPackage -Latest
 
 Set-DbaMaxDop -SqlInstance localhost -MaxDop 0

@@ -12,7 +12,7 @@ The script takes no parameters. The file is hardcoded as `$bacpacFile` (`D:\BacP
 4. Imports the file with SqlPackage.exe, writing diagnostics to `<bacpacFile>.importlog`.
 5. Sets MAXDOP to 1 and max memory to 15% of RAM (fixed values, not the original ones).
 
-Run it from the repository folder: it calls `Disable-D365Service.ps1` by relative path. It waits for a keypress at the end.
+It waits for a keypress at the end.
 
 ## Examples
 
