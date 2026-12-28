@@ -42,21 +42,16 @@ vs update --all
 .\InstallVsExtension.ps1
 
 #region run windows update
-$Module2Service = $('PSWindowsUpdate')
-
-$Module2Service | ForEach-Object {
-    if (Get-Module -ListAvailable -Name $_) {
-        Write-Host "Updating powershell module" $_
-        Update-Module -Name $_ -Force
-    } 
-    else {
-        Write-Host "Installing powershell module" $_
-        Install-Module -Name $_ -SkipPublisherCheck -Scope AllUsers
-        Import-Module $_
-    }
+if (Get-Module -ListAvailable -Name PSWindowsUpdate) {
+    Write-Host "Updating powershell module PSWindowsUpdate"
+    Update-Module -Name PSWindowsUpdate -Force
 }
-Install-Module PSWindowsUpdate
-# One of the two is always passed: with neither, Install-WindowsUpdate stops to ask about the restart
-$rebootOption = if ($NoReboot) { @{ IgnoreReboot = $true } } else { @{ AutoReboot = $true } }
-Install-WindowsUpdate -MicrosoftUpdate -AcceptAll @rebootOption
+else {
+    Write-Host "Installing powershell module PSWindowsUpdate"
+    Install-Module -Name PSWindowsUpdate -SkipPublisherCheck -Scope AllUsers
+}
+Import-Module PSWindowsUpdate
+
+# One of the two is always on: with neither, Install-WindowsUpdate stops to ask about the restart
+Install-WindowsUpdate -MicrosoftUpdate -AcceptAll -AutoReboot:(-not $NoReboot) -IgnoreReboot:$NoReboot
 #endregion
