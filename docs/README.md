@@ -39,7 +39,6 @@ Get-Help .\Sync-D365Database.ps1 -Online    # opens the page here
 | [Remove-ADOWorkitem.ps1](Remove-ADOWorkitem.md) | Sets an Azure DevOps work item to "Closed" with closed status "Removed". |
 | [Remove-D365SSRSReport.ps1](Remove-D365SSRSReport.md) | Deletes D365 reports from the local SSRS server. |
 | [Remove-WindowsApp.ps1](Remove-WindowsApp.md) | Finds an MSI-installed application by name and uninstalls it after confirmation. |
-| [Rename-AxDbNewest.ps1](Rename-AxDbNewest.md) | Promotes a restored database to AxDb, keeping the current one as AxDb_old. |
 | [Reset-D365UserData.ps1](Reset-D365UserData.md) | Truncates saved form setups, last values, personalisations and the user log. |
 | [Restart-D365Service.ps1](Restart-D365Service.md) | Restarts SQL Server, IIS and the D365 services. |
 | [Restore-AxDbBackup.ps1](Restore-AxDbBackup.md) | Restores a SQL Server backup as AxDB_Newest, next to the live AxDb. |
@@ -49,6 +48,7 @@ Get-Help .\Sync-D365Database.ps1 -Online    # opens the page here
 | [Set-TempDbConfig.ps1](Set-TempDbConfig.md) | Sizes TempDB from the size of AxDb and the number of cores. |
 | [Start-D365Service.ps1](Start-D365Service.md) | Enables and starts the D365 services. Same as Enable-D365Service.ps1. |
 | [Stop-D365Service.ps1](Stop-D365Service.md) | Stops and disables the D365 services, and stops IIS. |
+| [Switch-AxDb.ps1](Switch-AxDb.md) | Promotes a restored database to AxDb, keeping the current one as AxDb_old. |
 | [Sync-D365Database.ps1](Sync-D365Database.md) | Runs a full database sync with SQL Server and Defender tuned for speed. |
 | [Update-D365DevEnvironment.ps1](Update-D365DevEnvironment.md) | Refreshes the dev environment: TF undo and get latest, compile all models, sync the database. |
 | [Update-D365EntityList.ps1](Update-D365EntityList.md) | Refreshes the data entity list by running its class through SysClassRunner in the browser. |

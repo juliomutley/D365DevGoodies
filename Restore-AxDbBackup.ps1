@@ -4,7 +4,7 @@
 
     .DESCRIPTION
         Checks the disk space first and leaves AxDb alone.
-        Run Rename-AxDbNewest.ps1 afterwards to make the restored database live.
+        Run Switch-AxDb.ps1 afterwards to make the restored database live.
 
     .PARAMETER Path
         The .bak file. SQL Server reads it, so its service account needs access to it.
@@ -66,7 +66,7 @@ Set-DbatoolsConfig -FullName 'sql.connection.trustcert' -Value $true -Register
 # -Force must never reach the live database, its rollback copy or a system database
 $DatabaseName = $DatabaseName.Trim()
 if ($DatabaseName -in 'AxDb', 'AxDb_old', 'AxDb_swap', 'master', 'model', 'msdb', 'tempdb') {
-    throw "'$DatabaseName' cannot be restored over. Restore under another name, then promote it with Rename-AxDbNewest.ps1."
+    throw "'$DatabaseName' cannot be restored over. Restore under another name, then promote it with Switch-AxDb.ps1."
 }
 
 $exists = [bool](Get-DbaDatabase -SqlInstance . -Database $DatabaseName -EnableException)
@@ -144,4 +144,4 @@ if (-not (Get-DbaDatabase -SqlInstance . -Database $DatabaseName -EnableExceptio
 }
 
 Write-Host "Restored '$DatabaseName' in $((New-TimeSpan $startTime (Get-Date)).ToString('hh\:mm\:ss'))." -ForegroundColor Green
-Write-Host "To make it live, run: .\Rename-AxDbNewest.ps1 -AxDBNewest '$DatabaseName'"
+Write-Host "To make it live, run: .\Switch-AxDb.ps1 -AxDBNewest '$DatabaseName'"

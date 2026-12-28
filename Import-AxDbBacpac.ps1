@@ -4,7 +4,7 @@
 
     .DESCRIPTION
         Stops the D365 services during the import and starts them again if they were running.
-        Run Rename-AxDbNewest.ps1 afterwards to make the imported database live.
+        Run Switch-AxDb.ps1 afterwards to make the imported database live.
 
     .PARAMETER Path
         The .bacpac file.
@@ -54,7 +54,7 @@ Set-DbatoolsConfig -FullName 'sql.connection.trustcert' -Value $true -Register
 # -Force must never reach the live database, its rollback copy or a system database
 $DatabaseName = $DatabaseName.Trim()
 if ($DatabaseName -in 'AxDb', 'AxDb_old', 'AxDb_swap', 'master', 'model', 'msdb', 'tempdb') {
-    throw "'$DatabaseName' cannot be imported over. Import under another name, then promote it with Rename-AxDbNewest.ps1."
+    throw "'$DatabaseName' cannot be imported over. Import under another name, then promote it with Switch-AxDb.ps1."
 }
 
 $existing = Get-DbaDatabase -SqlInstance . -Database $DatabaseName -EnableException
@@ -157,4 +157,4 @@ finally {
 }
 
 Write-Host "Imported '$DatabaseName' in $((New-TimeSpan $startTime (Get-Date)).ToString('hh\:mm\:ss'))." -ForegroundColor Green
-Write-Host "To make it live, run: .\Rename-AxDbNewest.ps1 -AxDBNewest '$DatabaseName'"
+Write-Host "To make it live, run: .\Switch-AxDb.ps1 -AxDBNewest '$DatabaseName'"

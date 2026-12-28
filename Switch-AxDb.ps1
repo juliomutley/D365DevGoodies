@@ -13,17 +13,17 @@
         Swaps AxDb and AxDb_old instead. Run it again to swap them back.
 
     .EXAMPLE
-        PS C:\> .\Rename-AxDbNewest.ps1 -WhatIf
+        PS C:\> .\Switch-AxDb.ps1 -WhatIf
 
         Shows what would be promoted and dropped, without changing anything.
 
     .EXAMPLE
-        PS C:\> .\Rename-AxDbNewest.ps1
+        PS C:\> .\Switch-AxDb.ps1
 
         Promotes AxDB_Newest to AxDb.
 
     .EXAMPLE
-        PS C:\> .\Rename-AxDbNewest.ps1 -Rollback
+        PS C:\> .\Switch-AxDb.ps1 -Rollback
 
         Goes back to the previous AxDb.
 
@@ -31,7 +31,7 @@
         Run it elevated in Windows PowerShell 5.1. Requires dbatools.
 
     .LINK
-        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Rename-AxDbNewest.md
+        https://github.com/juliomutley/D365DevGoodies/blob/main/docs/Switch-AxDb.md
 #>
 [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High', DefaultParameterSetName = 'Promote')]
 param(

@@ -8,7 +8,7 @@ Restores a SQL Server backup as `AxDB_Newest`, next to the live `AxDb`.
 2. Reads the file sizes from the backup and compares them with the free disk space. A restored database takes the size it had when it was backed up, which can be several times the size of the `.bak` file.
 3. Restores the database and checks that it is online.
 
-`AxDb` and the D365 services are not touched, so you can keep working. To make the restored database live, run [Rename-AxDbNewest.ps1](Rename-AxDbNewest.md). For a `.bacpac` file, use [Import-AxDbBacpac.ps1](Import-AxDbBacpac.md).
+`AxDb` and the D365 services are not touched, so you can keep working. To make the restored database live, run [Switch-AxDb.ps1](Switch-AxDb.md). For a `.bacpac` file, use [Import-AxDbBacpac.ps1](Import-AxDbBacpac.md).
 
 ## Parameters
 

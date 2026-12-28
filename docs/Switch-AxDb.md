@@ -1,4 +1,4 @@
-# Rename-AxDbNewest.ps1
+# Switch-AxDb.ps1
 
 Promotes a restored database to AxDb on a D365 F&O dev box.
 
@@ -38,25 +38,25 @@ Swaps `AxDb` and `AxDb_old`. Cannot be combined with `-AxDBNewest`.
 ## Examples
 
 ```powershell
-.\Rename-AxDbNewest.ps1 -WhatIf
+.\Switch-AxDb.ps1 -WhatIf
 ```
 
 Shows what would be promoted and dropped, without changing anything.
 
 ```powershell
-.\Rename-AxDbNewest.ps1
+.\Switch-AxDb.ps1
 ```
 
 Promotes `AxDB_Newest` to `AxDb`.
 
 ```powershell
-.\Rename-AxDbNewest.ps1 -AxDBNewest 'AxDb_Restored_20260728'
+.\Switch-AxDb.ps1 -AxDBNewest 'AxDb_Restored_20260728'
 ```
 
 Promotes another restored copy.
 
 ```powershell
-.\Rename-AxDbNewest.ps1 -Rollback
+.\Switch-AxDb.ps1 -Rollback
 ```
 
 Goes back to the previous `AxDb`.

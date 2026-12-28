@@ -15,7 +15,7 @@ Imports a BACPAC file as `AxDB_Newest`, next to the live `AxDb`.
 
 A failed import can leave an incomplete database behind; run the script again with `-Force` to replace it.
 
-To make the imported database live, run [Rename-AxDbNewest.ps1](Rename-AxDbNewest.md). For a `.bak` file, use [Restore-AxDbBackup.ps1](Restore-AxDbBackup.md), which is much faster.
+To make the imported database live, run [Switch-AxDb.ps1](Switch-AxDb.md). For a `.bak` file, use [Restore-AxDbBackup.ps1](Restore-AxDbBackup.md), which is much faster.
 
 ## Parameters
 
